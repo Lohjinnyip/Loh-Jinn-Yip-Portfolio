@@ -4,8 +4,8 @@ import { asset, posterFor } from "../utils/asset";
 
 const PLACEHOLDER_GRADIENTS = {
   "company-a": "linear-gradient(140deg, #0e2a3a, #113b52 55%, #0a1a2e)",
-  "company-b": "linear-gradient(140deg, #2a1247, #3d1a66 55%, #170a2e)",
-  "company-c": "linear-gradient(140deg, #3a1230, #5c1a45 55%, #2a0a1f)",
+  "company-b": "linear-gradient(140deg, #3a2410, #523214 55%, #1f140a)",
+  "company-c": "linear-gradient(140deg, #0e3a33, #12524a 55%, #0a2420)",
 };
 
 export default function VideoCard({

@@ -1,106 +1,40 @@
-const SKILLS = [
-  "Premiere Pro",
-  "After Effects",
-  "AI Video",
-  "AI Photo",
-  "Color Grading",
-  "Sound Design",
-  "Storyboarding",
-  "Short-form / Social",
-  "Motion Graphics",
-];
+import { COMPANIES } from "../data/projects";
 
+// Proof band: one line of intro, three quick numbers, languages, and who
+// I've worked with. The full bio, skills and education live in the resume.
 const STATS = [
-  { num: "3", lbl: "Companies created for" },
+  { num: "3", lbl: "Companies" },
   { num: "100+", lbl: "Videos delivered" },
   { num: "1+", lbl: "Years editing" },
+  { num: "EN · BM · 中文", lbl: "Languages", small: true },
 ];
-
-const EDUCATION = [
-  {
-    date: "Sept 2022 – Sept 2025",
-    school: "UCSI University",
-    detail: "Bachelor of Creative Art (HONS) in 3D Animation Design",
-  },
-  {
-    date: "January 2021 – May 2022",
-    school: "UCSI University",
-    detail: "Foundation in Arts",
-  },
-];
-
-const LANGUAGES = ["English", "Bahasa Malaysia", "Mandarin"];
 
 export default function About() {
   return (
     <section id="about" className="section about">
       <div className="container">
-        <div className="plate wide reveal">
-          <div className="about-grid">
-            <div>
-              <p className="eyebrow">About</p>
-              <h2 className="section-title" style={{ marginBottom: 22 }}>
-                Behind the Cut
-              </h2>
-              <p className="about-roles">
-                Video Editor · Content Creator
-              </p>
-              <p>
-                I'm Loh Jinn Yip, a <strong>Video Editor</strong> and{" "}
-                <strong>Content Creator</strong> based in Kuala Lumpur. I make
-                commercial videos, product showcases, and short-form social
-                content that holds attention, and I use AI video and photo tools
-                when they help a project.
-              </p>
-              <p>
-                Across three companies I've worked through the whole production
-                process: storyboarding, editing, motion, color and final
-                delivery. On the side I build interactive web pieces with React
-                and Three.js, using AI tools like Claude to move fast. This
-                site, including its 3D city, is one of them.
-              </p>
-              <div className="skills">
-                {SKILLS.map((s) => (
-                  <span key={s} className="skill">
-                    {s}
-                  </span>
-                ))}
+        <div className="proof reveal">
+          <p className="proof-line">
+            Kuala Lumpur-based editor turning briefs into scroll-stopping video.
+          </p>
+
+          <dl className="proof-stats">
+            {STATS.map((s) => (
+              <div key={s.lbl} className="proof-stat">
+                <dd className={`proof-num${s.small ? " is-small" : ""}`}>{s.num}</dd>
+                <dt className="proof-lbl">{s.lbl}</dt>
               </div>
-            </div>
+            ))}
+          </dl>
 
-            <div className="stats">
-              {STATS.map((s) => (
-                <div key={s.lbl} className="stat">
-                  <div className="num gradient-text">{s.num}</div>
-                  <div className="lbl">{s.lbl}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="about-detail">
-            <div>
-              <p className="info-title">Education</p>
-              {EDUCATION.map((e) => (
-                <div key={e.date} className="edu-item">
-                  <p className="edu-date">{e.date}</p>
-                  <p className="edu-school">{e.school}</p>
-                  <ul className="info-list">
-                    <li>{e.detail}</li>
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <p className="info-title">Languages</p>
-              <ul className="info-list">
-                {LANGUAGES.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <p className="proof-clients">
+            <span className="proof-clients-lbl">Worked with</span>
+            {COMPANIES.map((c) => (
+              <span key={c.id} className="proof-client" style={{ "--c": c.accent }}>
+                {c.name}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

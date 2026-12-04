@@ -139,7 +139,7 @@ export default function Work() {
           {hasShowreel && (
             <button
               className="card card--showreel"
-              style={{ "--card-accent": "#22d3ee" }}
+              style={{ "--card-accent": "#38bdf8" }}
               onClick={openShowreel}
               aria-label="Play 2026 Creative Showreel"
             >

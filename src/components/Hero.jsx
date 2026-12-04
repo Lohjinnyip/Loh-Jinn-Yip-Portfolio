@@ -64,15 +64,15 @@ export default function Hero() {
             <span className="badge-dot" /> Available for hire · Kuala Lumpur
           </span>
           <p className="hero-name">
-            Loh Jinn Yip <span>/ Video Editor &amp; Content Creator</span>
+            Video Editor <span>·</span> Content Creator <span>·</span> AI Visual Creator
           </p>
           <h1>
-            Stories told <br />
-            after <span className="gradient-text">dark.</span>
+            Loh Jinn <span className="gradient-text">Yip</span>
           </h1>
           <p className="tagline">
-            Commercial videos, product storytelling, and short-form social
-            content, with AI-assisted visuals when the brief calls for it.
+            Commercial videos, social media ads, product demos and AI-generated
+            visuals, from storyboard to final delivery. Currently editing at
+            Crave Asia.
           </p>
           <div className="hero-cta">
             <button type="button" className="btn btn-primary" onClick={openShowreel}>
