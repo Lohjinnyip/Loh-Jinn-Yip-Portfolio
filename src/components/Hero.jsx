@@ -1,16 +1,71 @@
+import { useEffect, useRef, useState } from "react";
 import { useShowreel } from "./ShowreelModal";
 import { asset } from "../utils/asset";
 
+// Full-screen hero: a silent loop cut from the showreel
+// (public/videos/hero-loop.mp4) fills the page, with the intro text on top.
 export default function Hero() {
   const openShowreel = useShowreel();
+  const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+  // Reduced-motion visitors get the still frame instead of the moving loop.
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!mq) return;
+    const update = () => setStill(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
+  // pause the loop once the hero is scrolled away (saves battery + CPU)
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || still) return;
+    const io = new IntersectionObserver(([e]) => {
+      const v = videoRef.current;
+      if (!v) return;
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [still]);
+
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" ref={sectionRef}>
+      {still ? (
+        <img className="hero-bg" src={asset("/thumbnails/hero-loop.webp")} alt="" />
+      ) : (
+        <video
+          ref={videoRef}
+          className="hero-bg"
+          src={asset("/videos/hero-loop.mp4")}
+          poster={asset("/thumbnails/hero-loop.webp")}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+      )}
+      <div className="hero-shade" aria-hidden="true" />
+
+      <span className="hero-rec" aria-hidden="true">
+        <span className="hero-rec-dot" /> Showreel 2026
+      </span>
+
       <div className="container hero-inner">
-        <div className="plate reveal">
+        <div className="hero-copy reveal">
           <span className="badge">
             <span className="badge-dot" /> Available for hire · Kuala Lumpur
           </span>
-          <p className="eyebrow">Video Editor &amp; Content Creator</p>
+          <p className="hero-name">
+            Loh Jinn Yip <span>/ Video Editor &amp; Content Creator</span>
+          </p>
           <h1>
             Stories told <br />
             after <span className="gradient-text">dark.</span>
@@ -39,35 +94,8 @@ export default function Hero() {
             </a>
           </div>
         </div>
-
-        {/* Profile picture. Drop a photo at public/profile.jpg (portrait, ~4:5)
-            and it appears here automatically; until then a placeholder shows. */}
-        <div className="hero-portrait reveal">
-          <div className="portrait-frame">
-            <div className="portrait-fallback">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-              </svg>
-              <span>Add your photo<br /><code>public/profile.jpg</code></span>
-            </div>
-            <img
-              src={asset("/profile.jpg")}
-              alt="Loh Jinn Yip"
-              onError={(e) => { e.currentTarget.style.display = "none"; }}
-            />
-            <span className="portrait-name">
-              Loh Jinn Yip
-              <em>Video Editor &amp; Content Creator</em>
-            </span>
-          </div>
-        </div>
       </div>
 
-      <a href="#work" className="scroll-hint" aria-label="Scroll to work">
-        <span className="mouse" />
-        Scroll
-      </a>
     </section>
   );
 }

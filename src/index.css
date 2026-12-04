@@ -88,63 +88,6 @@ body.sb-dragging .scrollbar-thumb { width: 9px; cursor: grabbing; }
   .scrollbar { transition: none; }
 }
 
-/* ---------- LOADING SCREEN (first paint) ----------
-   Full-screen splash shown on entry; fades out once assets are loaded. */
-.loader {
-  position: fixed; inset: 0; z-index: 300; /* above nav (50) and modal (100) */
-  display: flex; align-items: center; justify-content: center;
-  background:
-    radial-gradient(60% 45% at 50% 38%, rgba(56, 189, 248, 0.10), transparent 62%),
-    linear-gradient(180deg, #070b1c 0%, var(--bg-0) 72%);
-  opacity: 1;
-  transition: opacity 0.6s ease;
-  /* Promote to its own compositor layer so the heavy Three.js scene building
-     on the main thread can't repaint / stutter the splash animations. */
-  transform: translateZ(0);
-  will-change: opacity;
-}
-.loader.leaving { opacity: 0; pointer-events: none; }
-
-.loader-inner {
-  display: flex; flex-direction: column; align-items: center; gap: 22px;
-}
-.loader-brand {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-family: "Space Grotesk", sans-serif; font-weight: 700;
-  font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: 0.04em;
-  color: var(--text);
-  animation: loaderPulse 1.8s ease-in-out infinite;
-}
-.loader-brand .dot { color: var(--cyan); }
-
-.loader-bar {
-  position: relative; width: 220px; height: 3px;
-  border-radius: 999px; overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-}
-.loader-bar span {
-  position: absolute; top: 0; left: 0; height: 100%; width: 100%;
-  border-radius: 999px; background: var(--btn-grad);
-  box-shadow: 0 0 12px -1px var(--cyan);
-  /* Determinate fill: JS sets scaleX(0…1) from the real load %. transform is
-     compositor-only, so it stays smooth while the 3D scene builds. */
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.18s linear;
-  will-change: transform;
-}
-.loader-sub {
-  font-size: 0.76rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums; /* % digits don't jitter the width */
-}
-@keyframes loaderPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .loader-brand { animation: none; }
-  .loader-bar span { transition: none; }
-}
-
 /* Stop the browser's native "ghost image" drag on media (you could otherwise
    click-hold a thumbnail and fling a copy of it around the page). */
 img, video {
@@ -205,24 +148,16 @@ img, video { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 9px 9px 22px;
-  border-radius: var(--radius-pill);
-  /* Opaque enough that the moon / bright scene behind can't bleed through and
-     wash out the nav links (backdrop-blur doesn't paint over the canvas live). */
-  background: rgba(10, 14, 28, 0.78);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-1);
-  transition: background 0.3s ease;
+  /* no bar behind the nav — brand and links float over the page */
+  padding: 9px 0;
 }
 .nav.scrolled { padding-top: 10px; }
-.nav.scrolled .container { background: rgba(7, 10, 20, 0.85); }
 
 .brand {
   display: inline-flex; align-items: center; gap: 9px;
   font-family: "Space Grotesk", sans-serif; font-weight: 700;
   font-size: 1.02rem; letter-spacing: 0.02em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); /* readable over video */
 }
 .brand::before {
   content: ""; width: 12px; height: 12px; border-radius: 4px;
@@ -232,8 +167,11 @@ img, video { display: block; max-width: 100%; }
 
 .nav-links {
   display: flex; gap: 2px; align-items: center;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* small dark pill just around the links so they stay readable over video */
+  background: rgba(7, 10, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 4px; border-radius: var(--radius-pill);
 }
 .nav-links a {
@@ -433,88 +371,64 @@ img, video { display: block; max-width: 100%; }
 /* ---------- HERO ---------- */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: transparent; /* fixed scene shows through */
+  align-items: flex-end;
+  overflow: hidden; isolation: isolate;
+  background: #05070f;
+}
+/* the showreel loop fills the whole hero */
+.hero-bg {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+}
+/* left + bottom fade so the text reads over bright footage, and the hero
+   bleeds into the dark page below */
+.hero-shade {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(4, 6, 16, 0.85) 0%, rgba(4, 6, 16, 0.5) 42%, rgba(4, 6, 16, 0.05) 75%),
+    linear-gradient(to top, var(--bg-0) 0%, var(--bg-0) 3%, rgba(5, 6, 15, 0.7) 18%, rgba(5, 6, 15, 0.3) 34%, transparent 55%),
+    linear-gradient(to bottom, rgba(4, 6, 16, 0.55) 0%, transparent 22%);
+}
+.hero-rec {
+  position: absolute; z-index: 2;
+  bottom: 44px; right: max(20px, calc((100vw - var(--maxw)) / 2));
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Space Grotesk", sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85);
+}
+.hero-rec-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #f43f5e; box-shadow: 0 0 10px #f43f5e;
+  animation: pulse 2s ease-in-out infinite;
 }
 
 .hero-inner {
   position: relative; z-index: 2;
-  /* stretch so the portrait frame matches the hero card's height exactly —
-     top & bottom edges line up with the text card on the left */
-  display: flex; align-items: stretch; justify-content: space-between;
-  gap: clamp(28px, 5vw, 68px);
+  padding: calc(var(--nav-h) + 60px) 0 clamp(64px, 11vh, 120px);
 }
-.hero-inner .plate { flex: 0 1 auto; }
+.hero-copy { max-width: 720px; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
 
-/* ---- hero profile picture frame ---- */
-.hero-portrait { flex: 0 0 auto; display: flex; }
-.portrait-frame {
-  position: relative;
-  width: clamp(230px, 24vw, 320px);
-  height: 100%;              /* fills the stretched row → same height as the card */
-  min-height: 340px;
-  border-radius: 30px;       /* rounded picture-frame corners */
-  overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0) 100%),
-    rgba(10, 16, 34, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    var(--shadow-2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 0 60px -18px rgba(59, 130, 246, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.45s ease, box-shadow 0.45s ease;
+/* name / role line above the headline */
+.hero-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em;
+  color: #fff; margin: 4px 0 14px;
 }
-.portrait-frame:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-2), 0 0 72px -12px rgba(56, 189, 248, 0.7);
-}
-.portrait-frame img {
-  position: absolute; inset: 0; z-index: 1;
-  width: 100%; height: 100%; object-fit: cover;
-}
-/* shown only until a real photo loads (or if it fails to load) */
-.portrait-fallback {
-  position: absolute; inset: 0; display: flex;
-  flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; padding: 18px; text-align: center;
-  color: var(--text-muted);
-}
-.portrait-fallback svg { width: 48px; height: 48px; opacity: 0.55; }
-.portrait-fallback span { font-size: 0.82rem; line-height: 1.7; }
-.portrait-fallback code { color: var(--cyan); }
-.portrait-name {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-  display: flex; flex-direction: column;
-  padding: 30px 18px 14px;
-  font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1rem;
-  color: #fff;
-  background: linear-gradient(to top, rgba(3, 5, 14, 0.85), transparent);
-}
-.portrait-name em {
-  font-style: normal; font-weight: 400; font-size: 0.72rem;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan);
-  margin-top: 3px;
-}
+.hero-name span { color: var(--cyan); font-weight: 500; }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  font-size: clamp(2.8rem, 8.5vw, 6.6rem);
   font-weight: 700;
-  line-height: 1.02;
-  margin-bottom: 34px; /* +14px separation from the tagline (was 20px) */
-  /* optical alignment: the big display glyphs carry left side-bearing, so the
-     text edge sits ~6px in from the box. Nudge left (scales with font-size) so
-     the heading lines up with the badge / eyebrow / paragraph / buttons. */
-  margin-left: -0.06em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-bottom: 26px;
+  margin-left: -0.06em; /* optical alignment of the big glyphs */
 }
-/* colour a touch lighter than --text-muted → higher readability, still subtle */
-.hero .tagline { font-size: clamp(1rem, 2.4vw, 1.35rem); color: #bcc9da; max-width: 560px; margin-bottom: 34px; }
-.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero .tagline { font-size: clamp(1rem, 2vw, 1.25rem); color: #d3deea; max-width: 560px; margin-bottom: 30px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-cta .btn { padding-inline: 22px; }
 
 /* availability badge */
 .badge {
@@ -570,16 +484,6 @@ main a:not(.btn):not(.card):hover, .footer a:hover { color: #ffd9a0; }
   .btn::after { display: none; }
 }
 
-.scroll-hint {
-  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
-  z-index: 2; color: var(--text-muted); font-size: 0.95rem; letter-spacing: 0.24em; text-transform: uppercase;
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  opacity: calc(1 - var(--p) * 14); /* only in the hero — gone before the transition */
-  pointer-events: none;
-}
-.scroll-hint .mouse { width: 34px; height: 54px; border: 2px solid var(--text-muted); border-radius: 18px; position: relative; }
-.scroll-hint .mouse::after { content: ""; position: absolute; top: 10px; left: 50%; width: 4px; height: 9px; background: var(--cyan); border-radius: 2px; transform: translateX(-50%); animation: wheel 1.6s infinite; }
-@keyframes wheel { 0% { opacity: 1; top: 10px; } 100% { opacity: 0; top: 26px; } }
 
 /* Content sits above the fixed scene; translucent panels let it show through */
 .section { z-index: 1; }
@@ -755,6 +659,176 @@ main a:not(.btn):not(.card):hover, .footer a:hover { color: #ffd9a0; }
 
 .work-more { display: flex; justify-content: center; margin-top: 28px; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 60px 0; }
+
+/* ---------- EDIT BAY BACKGROUND (dot grid + viewfinder + timecode) ---------- */
+.editbay {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(30, 58, 110, 0.35), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgba(56, 189, 248, 0.06), transparent 70%),
+    var(--bg-0);
+}
+.editbay-canvas { position: absolute; inset: 0; display: block; }
+.vf {
+  position: absolute; width: 22px; height: 22px;
+  border-color: rgba(148, 166, 192, 0.28); border-style: solid; border-width: 0;
+}
+.vf-tl { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.vf-tr { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.vf-bl { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.vf-br { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.editbay-tc {
+  position: absolute; left: 46px; bottom: 16px;
+  display: flex; align-items: center; gap: 7px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.7rem;
+  letter-spacing: 0.08em; color: rgba(148, 166, 192, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.editbay-rec { width: 6px; height: 6px; border-radius: 50%; background: #f43f5e; opacity: 0.8; }
+body.modal-open .editbay-tc { opacity: 0; }
+@media (max-width: 760px) {
+  .editbay-tc { display: none; }
+  .vf { width: 16px; height: 16px; }
+}
+
+/* ---------- FEATURED FILM (full-screen spotlight) ---------- */
+.featured {
+  position: relative; min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: flex-end;
+  overflow: hidden; isolation: isolate;
+}
+.featured-video {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+  background: #05070f;
+  /* dim until the section scrolls in, then fade up: reads as a cross-fade
+     from the hero rather than a cut */
+  opacity: 0.35; transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.featured.is-live .featured-video { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .featured-video { opacity: 1; transform: none; transition: none; }
+}
+.featured-shade {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    /* top: rises out of the same dark the hero fades into, so the two
+       full-screen videos blend instead of meeting at a hard edge */
+    linear-gradient(to bottom, var(--bg-0) 0%, var(--bg-0) 3%, rgba(5, 6, 15, 0.7) 16%, rgba(5, 6, 15, 0.3) 30%, transparent 48%),
+    linear-gradient(to top, rgba(4, 6, 16, 0.92) 0%, rgba(4, 6, 16, 0.55) 38%, rgba(4, 6, 16, 0.1) 70%),
+    linear-gradient(to left, rgba(4, 6, 16, 0.85), rgba(4, 6, 16, 0.45) 45%, transparent 70%);
+}
+.featured-inner {
+  width: min(100% - 40px, var(--maxw)); padding: 0 0 clamp(48px, 9vh, 96px);
+  display: flex; justify-content: flex-end; /* mirrored: copy sits on the right */
+}
+.featured-copy { max-width: 640px; text-align: right; }
+.featured-copy .eyebrow { flex-direction: row-reverse; }
+
+.featured-title {
+  font-size: clamp(2.6rem, 7vw, 5.6rem); font-weight: 700; line-height: 0.98;
+  letter-spacing: -0.02em; margin: 10px -0.04em 18px 0; /* optical nudge toward the right edge */
+}
+.featured-desc { color: #c9d5e4; font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.7; margin-bottom: 22px; }
+.featured-meta {
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: end;
+  gap: 6px 32px; margin: 0 0 26px;
+}
+.featured-meta div { display: flex; flex-direction: column; gap: 2px; }
+.featured-meta dt { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+.featured-meta dd { margin: 0; font-size: 0.9rem; color: var(--text); }
+.featured-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .featured-meta { grid-template-columns: repeat(2, auto); }
+  /* phones: full-width copy reads better left-aligned */
+  .featured-copy { text-align: left; }
+  .featured-copy .eyebrow { flex-direction: row; }
+  .featured-meta { justify-content: start; }
+  .featured-shade { background: linear-gradient(to bottom, var(--bg-0) 0%, rgba(5, 6, 15, 0.6) 14%, transparent 30%), linear-gradient(to top, rgba(4, 6, 16, 0.95) 0%, rgba(4, 6, 16, 0.7) 45%, rgba(4, 6, 16, 0.15) 80%); }
+  .featured-cta { flex-direction: column; }
+  .featured-cta .btn { justify-content: center; }
+}
+
+/* ---------- WORK SLIDER (scroll-driven 3D video cards) ---------- */
+.slider { position: relative; }
+.slider-sticky {
+  position: sticky; top: 0;
+  height: 100vh; height: 100dvh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--nav-h) + 28px);
+}
+.slider-head { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 3; }
+.slider-count {
+  font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1.1rem;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.slider-count em { font-style: normal; color: var(--text-muted); }
+
+/* kinetic project title in the info block */
+.slider-title {
+  font-family: "Space Grotesk", sans-serif; font-weight: 700;
+  font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: 0.98; letter-spacing: -0.025em;
+  margin: 0 0 10px; margin-left: -0.04em; color: #fff;
+  perspective: 600px;
+}
+.slider-title .word {
+  display: inline-block; margin-right: 0.22em;
+  animation: wordIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes wordIn {
+  from { opacity: 0; transform: translateY(0.6em) rotateX(-50deg); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+.slider-stage {
+  position: relative; z-index: 1; flex: 1;
+  perspective: 1500px; perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+.slide {
+  position: absolute; left: 50%; top: 50%;
+  padding: 0; border: 0; cursor: pointer; background: #05070f;
+  border-radius: 18px; overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: min(56vw, calc(46vh * 16 / 9), 860px);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d; backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: box-shadow 0.4s ease;
+}
+.slide.is-vertical { aspect-ratio: 9 / 16; width: auto; height: min(50vh, 560px); }
+.slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide.is-active { box-shadow: 0 30px 90px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 70px -12px rgba(56, 189, 248, 0.55); }
+.slide-play {
+  position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--btn-grad); color: #06101f; box-shadow: var(--glow-accent);
+  opacity: 0; transform: scale(0.85); transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.slide-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.slide.is-active:hover .slide-play, .slide.is-active:focus-visible .slide-play { opacity: 1; transform: scale(1); }
+
+.slider-foot {
+  position: relative; z-index: 3;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding-bottom: clamp(26px, 5vh, 48px);
+}
+.slider-info { max-width: 760px; animation: infoIn 0.5s ease both; }
+@keyframes infoIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.slider-meta { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); font-weight: 600; margin-bottom: 6px; }
+.slider-desc { color: #c9d5e4; font-size: 0.98rem; line-height: 1.6; }
+@media (max-width: 760px) {
+  .slide { width: 80vw; }
+  .slide.is-vertical { height: min(42vh, 460px); width: auto; }
+  .slider-foot { flex-direction: column; align-items: stretch; }
+  .slider-foot .btn { justify-content: center; }
+  .slider-desc { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider-title .word, .slider-info { animation: none; }
+}
 
 /* ---------- GALLERY ---------- */
 .gallery { background: transparent; }
@@ -1142,8 +1216,16 @@ body.modal-open .top-feather {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
-  /* no room beside the hero card — drop the portrait, keep the card full-width */
-  .hero-portrait { display: none; }
+  /* phones: stronger bottom fade since the text spans the full width */
+  .hero-shade {
+    background:
+      linear-gradient(to top, var(--bg-0) 0%, var(--bg-0) 3%, rgba(4, 6, 16, 0.8) 40%, rgba(4, 6, 16, 0.25) 75%),
+      linear-gradient(to bottom, rgba(4, 6, 16, 0.55) 0%, transparent 25%);
+  }
+  .hero-rec { display: none; }
+  .hero-name span { display: block; margin-top: 2px; }
+  .hero-cta { flex-direction: column; gap: 10px; }
+  .hero-cta .btn { flex: none; width: 100%; padding-block: 12px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-item.wide, .gallery-item.big { grid-column: span 2; }
@@ -1213,7 +1295,7 @@ body.modal-open .top-feather {
 
   /* hero buttons go full-width and wrap cleanly instead of crowding one row */
   .hero-cta { width: 100%; }
-  .hero-cta .btn { flex: 1 1 150px; justify-content: center; }
+  .hero-cta .btn { justify-content: center; }
 
   /* contact CTAs stack full-width; the long email address never overflows */
   .contact-actions { flex-direction: column; align-items: stretch; }

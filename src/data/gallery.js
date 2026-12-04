@@ -19,30 +19,8 @@
 //  them to whatever you'd like shown under each photo.
 // ============================================================================
 
-// Ordered: biggest group photo first, then group shots by size, then the
-// individual chair portraits alphabetically by name.
 export const GALLERY = [
-  { id: "g1", src: "/gallery/post-grad-2-1.webp", alt: "UCSI - Full team" },
-  { id: "g2", src: "/gallery/img-3608-2.webp", alt: "UCSI - Group" },
-  // people sit low in this frame → center the crop so it doesn't look too high
-  { id: "g3", src: "/gallery/post-grad-1-fix-1.webp", alt: "UCSI - Group", position: "center" },
-  { id: "g4", src: "/gallery/img-3592-1.webp", alt: "UCSI - Group" },
-  // Individual chair portraits — arranged male → female (each group alphabetical).
-  // Male:
-  // Bat is framed wider than the others → center-crop so his face isn't lost under headroom
-  { id: "u-bat", src: "/gallery/bat-chair-1.webp", alt: "UCSI - Bat", position: "center" },
-  { id: "u-dennis", src: "/gallery/dennis-chair-1.webp", alt: "UCSI - Dennis" },
-  { id: "u-ivan", src: "/gallery/ivan-chair-1.webp", alt: "UCSI - Ivan" },
-  { id: "u-kevin", src: "/gallery/kevin-chair-1.webp", alt: "UCSI - Kevin" },
-  { id: "u-lucas", src: "/gallery/lucas-chair-1.webp", alt: "UCSI - Lucas" },
-  { id: "u-sufian", src: "/gallery/sufian-chair-1.webp", alt: "UCSI - Sufian" },
-  // Female:
-  { id: "u-ayunie", src: "/gallery/ayunie-chair-1.webp", alt: "UCSI - Ayunie" },
-  { id: "u-drsiti", src: "/gallery/dr-siti-chair-1.webp", alt: "UCSI - Dr.Siti" },
-  { id: "u-mashita", src: "/gallery/mashita-chair-1.webp", alt: "UCSI - Mashita" },
-  { id: "u-perline", src: "/gallery/perline-chair-1.webp", alt: "UCSI - Perline" },
-  { id: "u-shahfida", src: "/gallery/shahfida-chair-1.webp", alt: "UCSI - Shahfida" },
-  // Adora Clinic — product / brand shots (below UCSI, above Personal). These are
+  // Adora Clinic — product photography, shot and edited by me. These are
   // tall 738x1600 product images, so center-crop (not the default "center top")
   // keeps the product/branding framed instead of cutting it off.
   { id: "ad1", src: "/gallery/adora-babo.webp", alt: "Adora - Babo", position: "center" },

@@ -16,15 +16,9 @@ export default defineConfig(({ command }) => ({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return
-          // three + react-three renderer/helpers → one big cached chunk
-          if (id.includes('/three/') || id.includes('@react-three')) return 'three'
-          if (id.includes('framer-motion') || id.includes('/motion-dom/') || id.includes('/motion-utils/')) return 'motion'
           if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) return 'react'
         },
       },
     },
-    // three.js is legitimately ~900KB; it's an intentional, separately-cached
-    // vendor chunk, so lift the warning threshold above it.
-    chunkSizeWarningLimit: 1100,
   },
 }))

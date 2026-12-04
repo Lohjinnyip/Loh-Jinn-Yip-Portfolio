@@ -50,7 +50,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Editor · Colorist",
     tools: ["Premiere Pro", "After Effects"],
-    thumbnail: "",
+    thumbnail: "/thumbnails/melaka-cover.webp",
     // Self-hosted 1920x1080 (16:9) file — plays directly, no YouTube.
     videoFile: "/videos/Melaka_RiverofTime_Video%20(1).mp4",
     videoSrc: "",
@@ -159,7 +159,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Editor · Motion Designer",
     tools: ["Premiere Pro", "After Effects"],
-    thumbnail: "",
+    thumbnail: "/thumbnails/crave-4d-cover.webp",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/Crave%204D%20Cinematic.mp4",
     videoSrc: "",

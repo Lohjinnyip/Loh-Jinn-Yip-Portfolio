@@ -92,8 +92,8 @@ export default function Gallery() {
         <div className="plate wide reveal">
           <div className="work-head">
             <div>
-              <p className="eyebrow">Portfolio</p>
-              <h2 className="section-title">Gallery</h2>
+              <p className="eyebrow">Shot &amp; Edited · Adora Clinic</p>
+              <h2 className="section-title">Photography &amp; Editing</h2>
             </div>
           </div>
 

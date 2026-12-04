@@ -112,13 +112,13 @@ export default function Work() {
     "grid" + (phase === "out" ? " is-out" : phase === "enter" ? " is-enter" : "");
 
   return (
-    <section id="work" className="section work">
+    <section id="all-work" className="section work">
       <div className="container">
         <div className="plate wide reveal">
         <div className="work-head">
           <div>
-            <p className="eyebrow">Portfolio</p>
-            <h2 className="section-title">Featured Work</h2>
+            <p className="eyebrow">Archive</p>
+            <h2 className="section-title">All Work</h2>
           </div>
 
           <div className="filters">
@@ -184,7 +184,7 @@ export default function Work() {
               className="btn btn-primary"
               onClick={() => {
                 // collapsing from far down the list → bring the grid back into view
-                if (showAll) document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+                if (showAll) document.getElementById("all-work")?.scrollIntoView({ behavior: "smooth" });
                 setShowAll(!showAll);
               }}
               aria-expanded={showAll}
