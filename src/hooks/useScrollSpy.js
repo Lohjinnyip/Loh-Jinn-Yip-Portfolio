@@ -6,8 +6,28 @@ export function useScrollSpy(sectionIds, offset = 90) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    // A clicked nav link stays highlighted until the visitor scrolls by
+    // themselves. Without this, clicking "About" near the bottom of the page
+    // lit up "Contact" (the page can't scroll About up to the top).
+    let pinned = null;
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#"]');
+      const id = a && decodeURIComponent(a.getAttribute("href").slice(1));
+      if (id && sectionIds.includes(id)) {
+        pinned = id;
+        setActive(id);
+      }
+    };
+    const unpin = () => {
+      pinned = null;
+    };
+
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      if (pinned) {
+        setActive(pinned);
+        return;
+      }
 
       // At (or within a hair of) the very bottom the page can't scroll far
       // enough for the last section's top to cross the offset line — so a short
@@ -31,7 +51,15 @@ export function useScrollSpy(sectionIds, offset = 90) {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.addEventListener("click", onClick);
+    // the visitor's own scrolling releases the pin
+    const userScroll = ["wheel", "touchmove", "keydown", "mousedown"];
+    userScroll.forEach((t) => window.addEventListener(t, unpin, { passive: true }));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick);
+      userScroll.forEach((t) => window.removeEventListener(t, unpin));
+    };
   }, [sectionIds, offset]);
 
   return { active, scrolled };

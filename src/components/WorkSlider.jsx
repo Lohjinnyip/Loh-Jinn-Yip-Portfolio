@@ -7,12 +7,12 @@ import { asset, posterFor } from "../utils/asset";
 const SLIDE_IDS = [
   "p1",
   "ca-qsentry-cinematic",
-  "ca-qsentry-ai-smart",
   "ca-qiby",
   "ca-toomuchlogin",
-  "ca-qstudio-104",
-  "sb-headlight-1",
-  "ac-avoid-boss",
+  "ca-member-experience",
+  "ca-qsentry-ai-smart",
+  "ca-productviu",
+  "ca-turnstile",
 ];
 
 // How much page scroll (in viewport heights) moves the slider by one card.

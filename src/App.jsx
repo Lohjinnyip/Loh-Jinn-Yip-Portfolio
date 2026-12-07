@@ -1,5 +1,6 @@
 import EditBayBackground from "./components/EditBayBackground";
 import ScrollBar from "./components/ScrollBar";
+import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import FeaturedFilm from "./components/FeaturedFilm";
 import WorkSlider from "./components/WorkSlider";
@@ -18,6 +19,9 @@ function App() {
     <ShowreelProvider>
       <EditBayBackground />
       <ScrollBar />
+      <Navbar />
+      {/* Feathered scroll edge — softens content as it slides under the nav */}
+      <div className="top-feather" aria-hidden="true" />
       <main>
         <Hero />
         <FeaturedFilm />
