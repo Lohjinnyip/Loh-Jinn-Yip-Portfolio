@@ -6,15 +6,17 @@ import { asset, posterFor } from "../utils/asset";
 // The projects in the 3D slider, in order. Edit this list to change it.
 // Strongest first, then alternating 16:9 / 9:16 and type of work for rhythm.
 const SLIDE_IDS = [
+  // 16:9 landscape first
   "p1", // Melaka River of Time: trailer
   "ca-aig", // AIG Trailer: 3D animated trailer
-  "ca-qbot-qsentry-qstudio", // vertical social ad
   "ca-qsentry-cinematic", // cinematic brand film
   "ca-qiby", // concept film
-  "ca-toomuchlogin", // vertical skit
   "ca-qsentry-ai-smart", // motion-graphics explainer
-  "ca-hideout", // vertical promo teaser
   "ca-productviu", // product showcase
+  // 9:16 vertical at the back
+  "ca-qbot-qsentry-qstudio", // vertical social ad
+  "ca-toomuchlogin", // vertical skit
+  "ca-hideout", // vertical promo teaser
 ];
 
 // How much page scroll (in viewport heights) moves the slider by one card.

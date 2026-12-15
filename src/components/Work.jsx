@@ -11,6 +11,32 @@ const ANIM_MS = 200;
 // projects.js fill these slots first; without any, the first N in list order.
 const FEATURED_COUNT = 6;
 
+// Archive order per tab, best first. Projects not listed fall to the end
+// (featured ones first). The first N of each tab show before "Show all".
+const ARCHIVE_ORDER = [
+  // Crave Asia: cinematic / animated hero pieces
+  "p1", "ca-aig", "ca-4d-cinematic", "ca-qsentry-cinematic", "ca-qiby",
+  "ca-qsentry-ai-smart", "ca-productviu", "ca-member-experience", "ca-turnstile",
+  // strong social ads + cinematic spots
+  "ca-qbot-qsentry-qstudio", "ca-hideout", "ca-toomuchlogin",
+  "ca-membership-cinematic", "ca-automation", "ca-booking", "ca-qsentry",
+  "ca-qsentry-explain", "ca-qios", "ca-qstudio-104", "ca-qstudio-119",
+  "ca-qstudio-095", "ca-rm99", "ca-qr", "ca-qbot", "ca-dualscreen",
+  // product intros and feature demos
+  "ca-qstudio-intro", "ca-themepark-intro", "ca-studio-kiosk", "ca-studio-app",
+  "ca-studio-intro", "ca-promo-flash", "ca-selfservice", "ca-qstudio-tracksales",
+  "ca-qstudio-trackmember", "ca-ai-dashboard", "ca-studio-backoffice",
+  "ca-studio-nric", "ca-qstudio-entry", "ca-qstudio-pos", "ca-qstudio-membership",
+  // Shipped Beyond
+  "sb-motion-2", "sb-headlight-1", "sb-prayer-2", "sb-blender-1", "sb-toolbox-1",
+  "sb-headlight-2", "sb-blender-2", "sb-motion-1", "sb-prayer-1", "sb-makeup-1",
+  "sb-toolbox-2", "sb-makeup-2",
+  // Adora Clinic
+  "ac-daily-life-2", "ac-peeking", "ac-avoid-boss", "ac-free-time",
+  "ac-ultraformer", "ac-picoway", "ac-botox", "ac-sylfirm", "ac-endymed",
+];
+const RANK = Object.fromEntries(ARCHIVE_ORDER.map((id, i) => [id, i]));
+
 export default function Work() {
   const openShowreel = useShowreel();
   const [company, setCompany] = useState(COMPANIES[0].id); // the selected tab
@@ -31,11 +57,17 @@ export default function Work() {
 
   const [showAll, setShowAll] = useState(false);
 
-  // All of this tab's projects, featured ones first. The grid renders a prefix
-  // of this list, so modal prev/next can still browse every video.
+  // All of this tab's projects in ARCHIVE_ORDER (unlisted: featured first, at
+  // the end). The grid renders a prefix of this list, so modal prev/next can
+  // still browse every video.
   const visible = useMemo(() => {
     const all = PROJECTS.filter((p) => p.company === display);
-    return [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)];
+    const rest = all.filter((p) => !(p.id in RANK));
+    return [
+      ...all.filter((p) => p.id in RANK).sort((a, b) => RANK[a.id] - RANK[b.id]),
+      ...rest.filter((p) => p.featured),
+      ...rest.filter((p) => !p.featured),
+    ];
   }, [display]);
 
   const hasShowreel = display === COMPANIES[0].id;

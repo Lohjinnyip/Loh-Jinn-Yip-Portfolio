@@ -28,7 +28,7 @@ const CLIPS = [
   { label: "Crave 4D", w: 13, dx: 0, row: 1 },
   { label: "Melaka River of Time", w: 12, dx: 5, row: 1 },
   { label: "QSentry", w: 11, dx: -7, row: 0 },
-  { label: "AI Genius", w: 12, dx: 4, row: 1 },
+  { label: "AI Genius", w: 12, dx: 4, row: 1 }, // AIG Trailer: storefront build
   { label: "QSentry AI", w: 11, dx: -5, row: 0 },
   { label: "ProductViu", w: 13, dx: 4, row: 1 },
   { label: "Showreel 2026", w: 28, dx: -3, row: 0, final: true },
