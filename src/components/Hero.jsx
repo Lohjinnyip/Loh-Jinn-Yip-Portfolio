@@ -28,7 +28,7 @@ const CLIPS = [
   { label: "Crave 4D", w: 13, dx: 0, row: 1 },
   { label: "Melaka River of Time", w: 12, dx: 5, row: 1 },
   { label: "QSentry", w: 11, dx: -7, row: 0 },
-  { label: "QIBY", w: 12, dx: 4, row: 1 },
+  { label: "AI Genius", w: 12, dx: 4, row: 1 },
   { label: "QSentry AI", w: 11, dx: -5, row: 0 },
   { label: "ProductViu", w: 13, dx: 4, row: 1 },
   { label: "Showreel 2026", w: 28, dx: -3, row: 0, final: true },
@@ -471,7 +471,7 @@ export default function Hero() {
             <p className="tagline">
               Commercial videos, social media ads, product demos and AI-generated
               visuals, from storyboard to final delivery. Currently editing at
-              Crave Asia.
+              Crave Asia, and building websites like this one with AI.
             </p>
             <div className="hero-cta">
               <button type="button" className="btn btn-primary" onClick={openShowreel}>
@@ -484,9 +484,9 @@ export default function Hero() {
               </a>
               {/* Auto-downloads the PDF at public/resume/. */}
               <a
-                href={asset("/resume/Loh%20Jinn%20Yip%20Portfolio.pdf")}
+                href={asset("/resume/Resume_LohJinnYip.pdf")}
                 className="btn btn-ghost"
-                download="Loh Jinn Yip Portfolio.pdf"
+                download="Loh Jinn Yip Resume.pdf"
               >
                 Download Resume
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>

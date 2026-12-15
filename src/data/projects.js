@@ -32,9 +32,9 @@
 // ============================================================================
 
 export const COMPANIES = [
-  { id: "company-a", name: "Crave Asia", accent: "#38bdf8" }, // teal
-  { id: "company-b", name: "Shipped Beyond", accent: "#ffb35c" }, // amber
-  { id: "company-c", name: "Adora Clinic", accent: "#5eead4" }, // mint
+  { id: "company-a", name: "Crave Asia", accent: "#38bdf8", period: "2026 – now" }, // teal
+  { id: "company-b", name: "Shipped Beyond", accent: "#ffb35c", period: "2025 – 26" }, // amber
+  { id: "company-c", name: "Adora Clinic", accent: "#5eead4", period: "2024" }, // mint
 ];
 
 export const PROJECTS = [

@@ -1,12 +1,29 @@
 import { COMPANIES } from "../data/projects";
 
-// Proof band: one line of intro, three quick numbers, languages, and who
-// I've worked with. The full bio, skills and education live in the resume.
+// Proof band: one line of intro, quick numbers, core skills and who I've
+// worked with. The full bio, experience and education live in the resume
+// (public/resume/Resume_LohJinnYip.pdf).
 const STATS = [
   { num: "3", lbl: "Companies" },
   { num: "100+", lbl: "Videos delivered" },
   { num: "1+", lbl: "Years editing" },
   { num: "EN · BM · 中文", lbl: "Languages", small: true },
+];
+
+// Core skills, as listed on the resume.
+const SKILLS = [
+  "Video Editing",
+  "Motion Graphics",
+  "Storyboarding",
+  "Color Grading",
+  "Sound Editing",
+  "AI Video Generation",
+  "Product Videos",
+  "Social Media Content",
+  "Photography",
+  "3D Generalist",
+  "Basic UI Design",
+  "AI-Assisted Web Dev",
 ];
 
 export default function About() {
@@ -16,6 +33,10 @@ export default function About() {
         <div className="proof reveal">
           <p className="proof-line">
             Kuala Lumpur-based editor turning briefs into scroll-stopping video.
+          </p>
+          <p className="proof-sub">
+            3D Animation Design graduate (UCSI University). I also build and
+            prototype websites with AI tools like Claude, including this one.
           </p>
 
           <dl className="proof-stats">
@@ -27,11 +48,18 @@ export default function About() {
             ))}
           </dl>
 
+          <ul className="proof-skills" aria-label="Core skills">
+            {SKILLS.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+
           <p className="proof-clients">
             <span className="proof-clients-lbl">Worked with</span>
             {COMPANIES.map((c) => (
               <span key={c.id} className="proof-client" style={{ "--c": c.accent }}>
                 {c.name}
+                {c.period && <span className="proof-period">{c.period}</span>}
               </span>
             ))}
           </p>

@@ -1184,7 +1184,23 @@ body.modal-open .editbay-tc { opacity: 0; }
 .proof-line {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500;
-  color: var(--text); margin: 0 0 28px;
+  color: var(--text); margin: 0 0 10px;
+}
+.proof-sub {
+  max-width: 640px; margin: 0 auto 28px;
+  color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;
+}
+.proof-skills {
+  list-style: none; padding: 0; margin: 28px auto 0; max-width: 900px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+}
+.proof-skills li {
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.8rem; color: var(--text-muted); background: rgba(255, 255, 255, 0.02);
+}
+.proof-period {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 500;
+  font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-muted);
 }
 .proof-stats {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
