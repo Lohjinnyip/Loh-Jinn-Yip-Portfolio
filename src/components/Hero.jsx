@@ -27,7 +27,7 @@ import { asset } from "../utils/asset";
 const CLIPS = [
   { label: "Crave 4D", w: 13, dx: 0, row: 1 },
   { label: "Melaka River of Time", w: 12, dx: 5, row: 1 },
-  { label: "QSentry", w: 11, dx: -7, row: 0 },
+  { label: "QStudio Turnstile", w: 11, dx: -7, row: 0 },
   { label: "AI Genius", w: 12, dx: 4, row: 1 }, // AIG Trailer: storefront build
   { label: "QSentry AI", w: 11, dx: -5, row: 0 },
   { label: "ProductViu", w: 13, dx: 4, row: 1 },
@@ -37,11 +37,12 @@ const SEG = 3; // seconds per clip inside hero-seq.mp4
 
 // V2 layers: adjustment / title / graphics blocks (left + w in % of the
 // timeline). `fx` = what the block does to the monitor while under the
-// playhead: "title" → title card, "grade" → colour grade, "lower" → lower third.
+// playhead: "title" → title card, "grade" → colour grade, "lower" → lower third,
+// "speed" → time-remap tag (bottom-right; the AIG shot has its own top-left title).
 const LAYERS = [
   { left: 0.6, w: 8, kind: "title", label: "Title", fx: "title" },
   { left: 14, w: 21.5, kind: "grade", label: "Lumetri Color", fx: "grade" },
-  { left: 37.5, w: 9, kind: "gfx", label: "Lower third", fx: "lower" },
+  { left: 37.5, w: 9, kind: "grade", label: "Time Remap", fx: "speed" }, // AIG shot is slowed to 70%
   { left: 49, w: 9.5, kind: "grade", label: "Adjustment", fx: "grade" },
   { left: 60, w: 8, kind: "gfx", label: "Callout", fx: "lower" },
   { left: 73.5, w: 9, kind: "title", label: "Logo sting" },
@@ -368,6 +369,9 @@ export default function Hero() {
             </div>
             <span className="tl-ov-tag">
               <i /> Lumetri Color
+            </span>
+            <span className="tl-ov-tag tl-ov-speed">
+              <b>◷</b> Time Remap · 70%
             </span>
           </div>
           <div className="hero-shade" ref={shadeRef} aria-hidden="true" />
