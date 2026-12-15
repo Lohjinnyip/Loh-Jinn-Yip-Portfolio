@@ -77,17 +77,46 @@ export const PROJECTS = [
   },
   {
     id: "ca-aig",
-    title: "AIG Intro",
+    title: "AIG Trailer",
     company: "company-a",
-    category: "Intro",
+    category: "Trailer",
     year: "2026",
     role: "Motion Designer",
     tools: ["After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
-    videoFile: "/videos/AIG%20Intro.mp4",
+    videoFile: "/videos/AIG%20Trailer.mp4",
     videoSrc: "",
-    description: "Brand intro animation.",
+    description: "Trailer for AI Genius Alpreneur, Malaysia's first AI entrepreneurship adventure for kids: sketch an invention, open a shop and make the first sale.",
+  },
+  // --- Crave Asia, latest (Dec 2026) ---
+  {
+    id: "ca-qbot-qsentry-qstudio",
+    title: "Qbot + QSentry + QStudio",
+    company: "company-a",
+    category: "Social Ad",
+    year: "2026",
+    role: "Editor · Motion Designer",
+    tools: ["Premiere Pro", "After Effects"],
+    thumbnail: "",
+    vertical: true, // 1080x1920 (9:16)
+    videoFile: "/videos/Qbot%20and%20QSentry%20and%20QStudio.mp4",
+    videoSrc: "",
+    description: "Social ad for the full Qbot gym suite: in-app booking and renewals, early alerts for members who stop coming, QSentry gate watching and POS self-service.",
+  },
+  {
+    id: "ca-hideout",
+    title: "HideOut Coming Soon",
+    company: "company-a",
+    category: "Promo",
+    year: "2026",
+    role: "Editor · Motion Designer",
+    tools: ["Premiere Pro", "After Effects"],
+    thumbnail: "",
+    vertical: true, // 1080x1920 (9:16)
+    videoFile: "/videos/HideOut-Video1-draft-v1.mp4",
+    videoSrc: "",
+    description: "Opening teaser for HideOut by HighFive: private themed rooms for karaoke, PS5 and food, with early-bird pricing ahead of the 12.12 launch.",
   },
   // --- Crave Asia, latest (Nov 2026) ---
   {
