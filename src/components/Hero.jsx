@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useShowreel } from "./ShowreelModal";
 import { asset } from "../utils/asset";
 
@@ -9,7 +9,8 @@ import { asset } from "../utils/asset";
 //  progress value p (0 → 1):
 //    0.00–0.60  the playhead sweeps the timeline. The program monitor SCRUBS
 //               the real footage under the playhead (one short 16:9 sequence
-//               video, /videos/hero-seq.mp4, cut from six Crave Asia films).
+//               video, /videos/hero-sequence.mp4, cut from six Crave Asia
+//               films). Until it has downloaded, each clip shows its still.
 //               Clips snap onto V1 as the playhead reaches them; title, grade
 //               and graphics layers are laid down on V2 behind it and show
 //               their effect on the monitor.
@@ -17,13 +18,15 @@ import { asset } from "../utils/asset";
 //               away; the last clip is the live showreel loop.
 //    0.86–1.00  the hero text + buttons fade in on top.
 //  The timeline can also be dragged — that just scrolls the page.
+//  It plays even when the system asks for reduced motion (on purpose: it is
+//  the point of the page, and it only moves when the visitor scrolls).
 //  Everything per-frame is written straight to the DOM (no React re-render).
 // ============================================================================
 
 // V1 clips, left → right. `w` = share of the timeline (sums to 100). `dx` /
 // `row` = where the clip starts before the edit snaps it into place (dx in %
 // of the timeline; row 0 = lifted onto V2, row 1 = V1). Each non-final clip
-// is SEG seconds of hero-seq.mp4, in this order.
+// is SEG seconds of hero-sequence.mp4, in this order.
 const CLIPS = [
   { label: "Crave 4D", w: 13, dx: 0, row: 1 },
   { label: "Melaka River of Time", w: 12, dx: 5, row: 1 },
@@ -33,7 +36,7 @@ const CLIPS = [
   { label: "ProductViu", w: 13, dx: 4, row: 1 },
   { label: "Showreel 2026", w: 28, dx: -3, row: 0, final: true },
 ];
-const SEG = 3; // seconds per clip inside hero-seq.mp4
+const SEG = 3; // seconds per clip inside hero-sequence.mp4
 
 // V2 layers: adjustment / title / graphics blocks (left + w in % of the
 // timeline). `fx` = what the block does to the monitor while under the
@@ -90,7 +93,6 @@ function waveformPath() {
 
 export default function Hero() {
   const openShowreel = useShowreel();
-  const [reduced, setReduced] = useState(false);
 
   const clips = useMemo(() => {
     let left = 0, seg = 0;
@@ -126,13 +128,37 @@ export default function Hero() {
   const tcRefs = useRef([]);
   const ctl = useRef({}); // shared between the scroll effect + drag handlers
 
+  // ---- load the sequence in one go ----
+  // Scrubbing a half-downloaded video makes the browser drop the download and
+  // start again at every jump, so on a slow connection the picture froze. The
+  // whole file is fetched first and then handed to the player.
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener?.("change", update);
-    return () => mq.removeEventListener?.("change", update);
+    const seq = seqRef.current;
+    const file = asset("/videos/hero-sequence.mp4");
+    const abort = new AbortController();
+    let blobUrl = "";
+    const ready = () => {
+      ctl.current.seqReady = true;
+      ctl.current.refresh?.();
+    };
+    seq.addEventListener("loadeddata", ready);
+    fetch(file, { signal: abort.signal })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((blob) => {
+        if (abort.signal.aborted) return;
+        blobUrl = URL.createObjectURL(blob);
+        seq.src = blobUrl;
+        seq.load();
+      })
+      .catch(() => {
+        if (!abort.signal.aborted) seq.src = file; // plain streaming as a fallback
+      });
+    return () => {
+      abort.abort();
+      ctl.current.seqReady = false;
+      seq.removeEventListener("loadeddata", ready);
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+    };
   }, []);
 
   // ---- scroll-driven timeline ----
@@ -151,6 +177,7 @@ export default function Hero() {
     let want = 0;
     const seekTo = (t) => {
       want = t;
+      if (!ctl.current.seqReady) return; // the clip's still is showing instead
       if (!seq.seeking && Math.abs(seq.currentTime - t) > 0.03) seq.currentTime = t;
     };
     const onSeeked = () => {
@@ -170,7 +197,7 @@ export default function Hero() {
     const readTarget = () => {
       const r = section.getBoundingClientRect();
       const range = section.offsetHeight - window.innerHeight;
-      target = reduced ? 1 : range > 0 ? clamp(-r.top / range) : 1;
+      target = range > 0 ? clamp(-r.top / range) : 1;
     };
 
     const render = () => {
@@ -197,6 +224,7 @@ export default function Hero() {
         lastActive = active;
         clipRefs.current.forEach((el, i) => el?.classList.toggle("is-current", i === active));
         screen.classList.toggle("is-final", !!cur.final);
+        if (!ctl.current.seqReady && !cur.final) seq.poster = asset(cur.poster);
         if (lowerNameRef.current) lowerNameRef.current.textContent = cur.label;
       }
       // the monitor scrubs the footage under the playhead
@@ -241,9 +269,10 @@ export default function Hero() {
       hintRef.current.style.opacity = String(1 - clamp(p / 0.05));
 
       // the showreel loop sits unseen behind the sequence at first, so it
-      // only starts downloading once the visitor has begun scrolling
+      // only starts downloading once the visitor has begun scrolling, and
+      // after the sequence so the two don't compete for a slow connection
       const bg = videoRef.current;
-      if (!ctl.current.loopOn && p > 0.12 && bg) {
+      if (!ctl.current.loopOn && bg && ((p > 0.12 && ctl.current.seqReady) || p > 0.55)) {
         ctl.current.loopOn = true;
         bg.preload = "auto";
         bg.play().catch(() => {});
@@ -266,7 +295,7 @@ export default function Hero() {
 
     const tick = () => {
       const d = target - p;
-      p = Math.abs(d) < 0.0005 || reduced ? target : p + d * 0.14;
+      p = Math.abs(d) < 0.0005 ? target : p + d * 0.14;
       render();
       raf = Math.abs(target - p) > 0.0005 ? requestAnimationFrame(tick) : 0;
     };
@@ -291,6 +320,7 @@ export default function Hero() {
       window.scrollTo({ top: top + pp * range, behavior: "instant" });
     };
 
+    ctl.current.refresh = render;
     onResize();
     // fonts / images can shift the layout just after mount — re-measure once
     const t = setTimeout(onResize, 400);
@@ -304,7 +334,7 @@ export default function Hero() {
       cancelAnimationFrame(raf);
       document.body.classList.remove("intro-active");
     };
-  }, [clips, reduced]);
+  }, [clips]);
 
   // pause the loop once the section is scrolled away (saves battery + CPU)
   useEffect(() => {
@@ -340,14 +370,13 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className={`intro${reduced ? " is-reduced" : ""}`} ref={sectionRef}>
+    <section id="home" className="intro" ref={sectionRef}>
       <div className="hero" ref={stageRef}>
         {/* ---- media layer: starts as the program monitor, ends full screen ---- */}
         <div className="tl-screen" ref={screenRef}>
           <video
             ref={seqRef}
             className="tl-seq"
-            src={asset("/videos/hero-seq.mp4")}
             poster={asset("/thumbnails/seq-0.webp")}
             muted
             playsInline

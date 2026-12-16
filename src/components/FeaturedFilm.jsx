@@ -12,6 +12,7 @@ export default function FeaturedFilm() {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const [inView, setInView] = useState(false);
+  const [near, setNear] = useState(false); // about a screen away: start loading
   const [muted, setMuted] = useState(true);
   const [open, setOpen] = useState(false);
 
@@ -23,7 +24,16 @@ export default function FeaturedFilm() {
       threshold: 0.35,
     });
     io.observe(el);
-    return () => io.disconnect();
+    const arm = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setNear(true);
+      arm.disconnect();
+    }, { rootMargin: "100% 0px" });
+    arm.observe(el);
+    return () => {
+      io.disconnect();
+      arm.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -45,7 +55,7 @@ export default function FeaturedFilm() {
         muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload={near ? "auto" : "none"}
         aria-hidden="true"
       />
       <div className="featured-shade" aria-hidden="true" />

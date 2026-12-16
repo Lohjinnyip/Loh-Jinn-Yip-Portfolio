@@ -379,7 +379,6 @@ img, video { display: block; max-width: 100%; }
 /* ---------- HERO ---------- */
 /* the section is tall; .hero is the pinned full-screen stage inside it */
 .intro { position: relative; height: 330vh; }
-.intro.is-reduced { height: auto; }
 .hero {
   position: sticky; top: 0;
   height: 100vh; height: 100dvh;

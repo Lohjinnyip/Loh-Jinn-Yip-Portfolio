@@ -46,7 +46,6 @@ export default function WorkSlider() {
   // ---- scroll → slider position, eased each frame; transforms set directly
   //      on the DOM so scrolling never re-renders React ----
   useEffect(() => {
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let target = 0;
     let pos = 0;
     let raf = 0;
@@ -65,14 +64,14 @@ export default function WorkSlider() {
       const w = window.innerWidth;
       const mobile = w < 760;
       const spacing = mobile ? w * 0.62 : Math.min(w * 0.34, 520);
-      const maxAngle = reduced ? 0 : mobile ? 28 : 48;
+      const maxAngle = mobile ? 28 : 48;
       for (let i = 0; i < n; i++) {
         const card = cardRefs.current[i];
         if (!card) continue;
         const d = i - pos;
         const ad = Math.abs(d);
         const x = d * spacing;
-        const z = reduced ? 0 : -Math.min(ad, 3) * (mobile ? 160 : 260);
+        const z = -Math.min(ad, 3) * (mobile ? 160 : 260);
         const ry = clamp(-d * maxAngle, -maxAngle, maxAngle);
         const s = 1 - Math.min(ad, 2) * 0.08;
         card.style.transform = `translate(-50%, -50%) translate3d(${x}px, 0, ${z}px) rotateY(${ry}deg) scale(${s})`;
@@ -90,7 +89,7 @@ export default function WorkSlider() {
 
     const tick = () => {
       const diff = target - pos;
-      pos = Math.abs(diff) < 0.001 || reduced ? target : pos + diff * 0.12;
+      pos = Math.abs(diff) < 0.001 ? target : pos + diff * 0.12;
       layout();
       raf = Math.abs(target - pos) > 0.0005 ? requestAnimationFrame(tick) : 0;
     };
