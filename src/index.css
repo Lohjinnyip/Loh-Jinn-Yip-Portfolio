@@ -514,11 +514,11 @@ img, video { display: block; max-width: 100%; }
 .tl-slot-wrap {
   flex: 1; min-height: 0;
   display: flex; align-items: center; justify-content: center;
-  padding: 58px 20px 18px;
+  padding: 112px 20px 18px;
 }
 .tl-slot {
   aspect-ratio: 16 / 9;
-  width: min(64vw, calc((100vh - var(--tl-panel-h) - 120px) * 16 / 9));
+  width: min(64vw, calc((100vh - var(--tl-panel-h) - 174px) * 16 / 9));
 }
 
 .tl-panel {
@@ -620,8 +620,17 @@ img, video { display: block; max-width: 100%; }
   background: var(--amber); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
 }
 
+/* name + role above the monitor: the first thing a visitor reads */
+.tl-id {
+  position: absolute; z-index: 3; top: 22px; left: max(20px, calc((100% - 1180px) / 2));
+  display: flex; align-items: baseline; gap: 16px; white-space: nowrap; pointer-events: none;
+  font-family: "Space Grotesk", sans-serif;
+}
+.tl-id strong { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
+.tl-id span { font-size: 1.05rem; font-weight: 500; color: #c3d0e0; }
+.tl-id i { font-style: normal; color: var(--amber); margin: 0 3px; }
 .tl-hint {
-  position: absolute; z-index: 3; top: 20px; left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: 3; top: 36px; right: max(20px, calc((100% - 1180px) / 2));
   font-family: "Space Grotesk", sans-serif; font-size: 0.72rem; font-weight: 600;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
@@ -657,7 +666,9 @@ body.intro-active .top-feather, body.intro-active .editbay-tc { opacity: 0; }
   .tl-ov-speed { top: auto; left: auto; right: 6px; bottom: 6px; }
   .tl-frame-label { font-size: 0.62rem; }
   .tl-frame-tc { font-size: 0.62rem; }
-  .tl-hint { top: 18px; }
+  .tl-id { top: clamp(18px, 5vh, 48px); left: 14px; flex-direction: column; gap: 4px; }
+  .tl-id strong { font-size: clamp(2.2rem, 11.5vw, 3.2rem); }
+  .tl-hint { top: calc(clamp(18px, 5vh, 48px) + 98px); left: 14px; right: auto; font-size: 0.66rem; letter-spacing: 0.14em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tl-panel, .tl-clip-in, .tl-hint-arrow, .tl-dot { animation: none; }

@@ -117,6 +117,7 @@ export default function Hero() {
   const copyRef = useRef(null);
   const recRef = useRef(null);
   const hintRef = useRef(null);
+  const idRef = useRef(null); // name + role shown above the monitor
   const videoRef = useRef(null); // showreel loop (final clip / hero bg)
   const seqRef = useRef(null); // scrubbed sequence video
   const overlayRef = useRef(null); // title / lower-third / fx tags on the monitor
@@ -234,11 +235,21 @@ export default function Hero() {
       const f = frameRef.current.style;
       f.left = s.left; f.top = s.top; f.width = s.width; f.height = s.height;
       f.opacity = String(1 - clamp(e * 2.2));
+      idRef.current.style.opacity = f.opacity;
       panelRef.current.style.transform = `translateY(${e * 42}vh)`;
       panelRef.current.style.opacity = String(1 - clamp(e * 1.6));
       panelRef.current.style.pointerEvents = e > 0.2 ? "none" : "";
       shadeRef.current.style.opacity = String(e);
       hintRef.current.style.opacity = String(1 - clamp(p / 0.05));
+
+      // the showreel loop sits unseen behind the sequence at first, so it
+      // only starts downloading once the visitor has begun scrolling
+      const bg = videoRef.current;
+      if (!ctl.current.loopOn && p > 0.12 && bg) {
+        ctl.current.loopOn = true;
+        bg.preload = "auto";
+        bg.play().catch(() => {});
+      }
 
       // 3. hero copy
       const c = clamp((p - 0.86) / 0.12);
@@ -304,7 +315,7 @@ export default function Hero() {
     const io = new IntersectionObserver(([e]) => {
       const v = videoRef.current;
       if (!v) return;
-      if (e.isIntersecting) v.play().catch(() => {});
+      if (e.isIntersecting && ctl.current.loopOn) v.play().catch(() => {});
       else v.pause();
     }, { threshold: 0.01 });
     io.observe(el);
@@ -350,11 +361,10 @@ export default function Hero() {
             className="hero-bg"
             src={asset("/videos/hero-loop.mp4")}
             poster={asset("/thumbnails/hero-loop.webp")}
-            autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden="true"
           />
           {/* what the V2 layer under the playhead "renders" */}
@@ -452,6 +462,12 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* who this is, readable before any scrolling (the h1 below is the
+            accessible version) */}
+        <div className="tl-id" ref={idRef} aria-hidden="true">
+          <strong>Loh Jinn Yip</strong>
+          <span>Video Editor <i>·</i> Kuala Lumpur</span>
+        </div>
         <span className="tl-hint" ref={hintRef} aria-hidden="true">
           Scroll or drag the timeline <span className="tl-hint-arrow">↓</span>
         </span>

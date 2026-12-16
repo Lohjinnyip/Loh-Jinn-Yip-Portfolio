@@ -26,12 +26,13 @@ export default function CardPreview({ project, active, timeRef }) {
     if (!useLocal) return;
     const v = videoRef.current;
     if (!v) return;
+    // with a previewStart the popup opens the film from the top instead
     const onTime = () => {
-      if (timeRef) timeRef.current = v.currentTime;
+      if (timeRef) timeRef.current = project.previewStart ? 0 : v.currentTime;
     };
     v.addEventListener("timeupdate", onTime);
     return () => v.removeEventListener("timeupdate", onTime);
-  }, [useLocal, timeRef]);
+  }, [useLocal, timeRef, project.previewStart]);
 
   useEffect(() => {
     if (!useLocal) return;
@@ -100,7 +101,10 @@ export default function CardPreview({ project, active, timeRef }) {
         src={asset(localFile)}
         muted
         playsInline
-        preload="auto"
+        preload="none" // nothing downloads until the card is on screen and plays
+        onLoadedMetadata={(e) => {
+          if (project.previewStart) e.currentTarget.currentTime = project.previewStart;
+        }}
         poster={asset(project.thumbnail || posterFor(project.videoFile)) || undefined}
         onError={() => setFileFailed(true)}
         tabIndex={-1}

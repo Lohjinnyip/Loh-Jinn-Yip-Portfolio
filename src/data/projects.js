@@ -52,6 +52,7 @@ export const PROJECTS = [
     tools: ["Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/melaka-cover.webp",
     // Self-hosted 1920x1080 (16:9) file — plays directly, no YouTube.
+    previewStart: 38.3, // seconds; silent previews skip the opening
     videoFile: "/videos/Melaka_RiverofTime_Video%20(1).mp4",
     videoSrc: "",
     description: "Cultural promo capturing Melaka's historic river — edited, graded and scored.",
@@ -69,8 +70,9 @@ export const PROJECTS = [
     year: "2026",
     role: "Motion Designer",
     tools: ["After Effects"],
-    thumbnail: "",
+    thumbnail: "/thumbnails/qiby-cover.webp",
     // 1920x1080 (16:9) landscape
+    previewStart: 5.6, // seconds; silent previews skip the opening
     videoFile: "/videos/QIBY%20Intro.mp4",
     videoSrc: "",
     description: "Brand intro animation.",
@@ -202,7 +204,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Editor · Motion Designer",
     tools: ["Premiere Pro", "After Effects"],
-    thumbnail: "",
+    thumbnail: "/thumbnails/productviu-cover.webp",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/CRAVE%20ProductViu%20and%20Website.mp4",
     videoSrc: "",
@@ -266,8 +268,9 @@ export const PROJECTS = [
     year: "2026",
     role: "Editor · Colorist",
     tools: ["Premiere Pro", "After Effects"],
-    thumbnail: "",
+    thumbnail: "/thumbnails/qsentry-cinematic-cover.webp",
     // 1920x1080 (16:9) landscape
+    previewStart: 14.2, // seconds; silent previews skip the opening
     videoFile: "/videos/QSentry%20Cinematic%20%283%29.mp4",
     videoSrc: "",
     description: "Cinematic brand film for QSentry AI access control.",

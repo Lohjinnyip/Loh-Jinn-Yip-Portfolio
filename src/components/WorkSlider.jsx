@@ -40,6 +40,7 @@ export default function WorkSlider() {
   const videoRefs = useRef([]);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
+  const [armed, setArmed] = useState(false); // close enough to start loading videos
   const [openIndex, setOpenIndex] = useState(-1);
 
   // ---- scroll → slider position, eased each frame; transforms set directly
@@ -118,7 +119,17 @@ export default function WorkSlider() {
       threshold: 0.01,
     });
     io.observe(el);
-    return () => io.disconnect();
+    // load videos only once the section is about one screen away
+    const arm = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setArmed(true);
+      arm.disconnect();
+    }, { rootMargin: "100% 0px" });
+    arm.observe(el);
+    return () => {
+      io.disconnect();
+      arm.disconnect();
+    };
   }, []);
 
   // autoplay the centre card only; pause the rest (and everything while a
@@ -132,7 +143,7 @@ export default function WorkSlider() {
         v.pause();
       }
     });
-  }, [active, inView, openIndex]);
+  }, [active, inView, openIndex, armed]);
 
   // click a side card → scroll the page until that card is centred
   const goTo = (i) => {
@@ -177,12 +188,20 @@ export default function WorkSlider() {
                 <video
                   ref={(el) => (videoRefs.current[i] = el)}
                   // only the centre card and its neighbours load video data
-                  src={near ? asset(p.videoFile) : undefined}
+                  src={near && armed ? asset(p.videoFile) : undefined}
                   poster={asset(p.thumbnail || posterFor(p.videoFile))}
                   muted
-                  loop
+                  loop={!p.previewStart}
                   playsInline
-                  preload={near ? "auto" : "none"}
+                  preload={i === active ? "auto" : near ? "metadata" : "none"}
+                  onLoadedMetadata={(e) => {
+                    if (p.previewStart) e.currentTarget.currentTime = p.previewStart;
+                  }}
+                  onEnded={(e) => {
+                    // loop back to the good part, not the opening credits
+                    e.currentTarget.currentTime = p.previewStart || 0;
+                    e.currentTarget.play().catch(() => {});
+                  }}
                 />
                 <span className="slide-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
@@ -222,7 +241,7 @@ export default function WorkSlider() {
           onClose={() => setOpenIndex(-1)}
           hasPrev={openIndex > 0}
           hasNext={openIndex < n - 1}
-          startTime={videoRefs.current[openIndex]?.currentTime || 0}
+          startTime={openProject.previewStart ? 0 : videoRefs.current[openIndex]?.currentTime || 0}
           onPrev={() => setOpenIndex((i) => Math.max(0, i - 1))}
           onNext={() => setOpenIndex((i) => Math.min(n - 1, i + 1))}
         />

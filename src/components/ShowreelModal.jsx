@@ -8,12 +8,11 @@ import {
 import { createPortal } from "react-dom";
 import { asset } from "../utils/asset";
 
-// Self-hosted showreel. File lives at
-// public/videos/Loh Jinn Yip Showreal Crave Asia.mp4
-// (spaces URL-encoded so the browser can fetch it directly).
-// Self-hosted showreel. Its audio is already baked ~5 dB quieter than the raw
-// export (see scripts / git history), so it plays at a comfortable level.
-const SHOWREEL_SRC = "/videos/Loh%20Jinn%20Yip%20Showreal%20Crave%20Asia.mp4";
+// Self-hosted showreel: public/videos/Showreel-2026.mp4 (draft 6). Compressed
+// from the raw export with the audio lowered 6.8 dB to about -20 LUFS, so it
+// plays at a comfortable level. Use a new filename when replacing it, so
+// returning visitors don't get the old one from cache.
+const SHOWREEL_SRC = "/videos/Showreel-2026.mp4";
 
 // ---- shared opener so the Hero button AND the Work card open the same modal --
 const ShowreelContext = createContext(() => {});
@@ -63,7 +62,7 @@ function ShowreelModal({ onClose }) {
               <div className="modal-novideo">
                 Showreel coming soon — add your file at
                 <br />
-                <code>public/videos/Loh Jinn Yip Showreal Crave Asia.mp4</code>
+                <code>public/videos/Showreel-2026.mp4</code>
               </div>
             ) : (
               <video

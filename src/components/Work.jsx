@@ -176,7 +176,7 @@ export default function Work() {
               aria-label="Play 2026 Creative Showreel"
             >
               <div className="card-thumb">
-                <img src={asset("/thumbnails/showreel-cover.jpg")} alt="" loading="lazy" />
+                <img src={asset("/thumbnails/showreel-2026-cover.webp")} alt="" loading="lazy" />
               </div>
               <span className="play-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
