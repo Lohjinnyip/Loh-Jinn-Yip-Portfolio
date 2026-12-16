@@ -117,7 +117,6 @@ export default function Hero() {
   const copyRef = useRef(null);
   const recRef = useRef(null);
   const hintRef = useRef(null);
-  const idRef = useRef(null); // name + role shown above the monitor
   const videoRef = useRef(null); // showreel loop (final clip / hero bg)
   const seqRef = useRef(null); // scrubbed sequence video
   const overlayRef = useRef(null); // title / lower-third / fx tags on the monitor
@@ -235,7 +234,6 @@ export default function Hero() {
       const f = frameRef.current.style;
       f.left = s.left; f.top = s.top; f.width = s.width; f.height = s.height;
       f.opacity = String(1 - clamp(e * 2.2));
-      idRef.current.style.opacity = f.opacity;
       panelRef.current.style.transform = `translateY(${e * 42}vh)`;
       panelRef.current.style.opacity = String(1 - clamp(e * 1.6));
       panelRef.current.style.pointerEvents = e > 0.2 ? "none" : "";
@@ -462,14 +460,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* who this is, readable before any scrolling (the h1 below is the
-            accessible version) */}
-        <div className="tl-id" ref={idRef} aria-hidden="true">
-          <strong>Loh Jinn Yip</strong>
-          <span>Video Editor <i>·</i> Kuala Lumpur</span>
-        </div>
         <span className="tl-hint" ref={hintRef} aria-hidden="true">
-          Scroll or drag the timeline <span className="tl-hint-arrow">↓</span>
+          Scroll down <span className="tl-hint-arrow">↓</span>
         </span>
 
         {/* ---- hero text (fades in once the monitor fills the screen) ---- */}
@@ -506,7 +498,7 @@ export default function Hero() {
               <a
                 href={asset("/resume/Resume_LohJinnYip.pdf")}
                 className="btn btn-ghost"
-                download="Loh Jinn Yip Resume.pdf"
+                download="Resume_LohJinnYip.pdf"
               >
                 Download Resume
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>

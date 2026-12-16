@@ -514,11 +514,11 @@ img, video { display: block; max-width: 100%; }
 .tl-slot-wrap {
   flex: 1; min-height: 0;
   display: flex; align-items: center; justify-content: center;
-  padding: 112px 20px 18px;
+  padding: 58px 20px 18px;
 }
 .tl-slot {
   aspect-ratio: 16 / 9;
-  width: min(64vw, calc((100vh - var(--tl-panel-h) - 174px) * 16 / 9));
+  width: min(64vw, calc((100vh - var(--tl-panel-h) - 120px) * 16 / 9));
 }
 
 .tl-panel {
@@ -620,18 +620,9 @@ img, video { display: block; max-width: 100%; }
   background: var(--amber); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
 }
 
-/* name + role above the monitor: the first thing a visitor reads */
-.tl-id {
-  position: absolute; z-index: 3; top: 22px; left: max(20px, calc((100% - 1180px) / 2));
-  display: flex; align-items: baseline; gap: 16px; white-space: nowrap; pointer-events: none;
-  font-family: "Space Grotesk", sans-serif;
-}
-.tl-id strong { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
-.tl-id span { font-size: 1.05rem; font-weight: 500; color: #c3d0e0; }
-.tl-id i { font-style: normal; color: var(--amber); margin: 0 3px; }
 .tl-hint {
-  position: absolute; z-index: 3; top: 36px; right: max(20px, calc((100% - 1180px) / 2));
-  font-family: "Space Grotesk", sans-serif; font-size: 0.72rem; font-weight: 600;
+  position: absolute; z-index: 3; top: 16px; left: 50%; transform: translateX(-50%);
+  font-family: "Space Grotesk", sans-serif; font-size: 0.82rem; font-weight: 600;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   pointer-events: none;
@@ -655,7 +646,7 @@ body.intro-active .top-feather, body.intro-active .editbay-tc { opacity: 0; }
   .intro { height: 260vh; --tl-panel-h: clamp(170px, 30vh, 250px); }
   /* portrait-ish monitor on phones so it fills the screen height */
   .tl-slot { width: min(100vw - 24px, calc((100dvh - var(--tl-panel-h) - 130px) * 16 / 9)); }
-  .tl-slot-wrap { padding: 64px 12px 34px; align-items: flex-end; }
+  .tl-slot-wrap { padding: 64px 12px 34px; }
   .tl-panel { width: calc(100% - 24px); margin-bottom: 14px; }
   .tl-body { grid-template-columns: 30px minmax(0, 1fr); padding-right: 10px; }
   .tl-clip-label { display: none; }
@@ -666,9 +657,7 @@ body.intro-active .top-feather, body.intro-active .editbay-tc { opacity: 0; }
   .tl-ov-speed { top: auto; left: auto; right: 6px; bottom: 6px; }
   .tl-frame-label { font-size: 0.62rem; }
   .tl-frame-tc { font-size: 0.62rem; }
-  .tl-id { top: clamp(18px, 5vh, 48px); left: 14px; flex-direction: column; gap: 4px; }
-  .tl-id strong { font-size: clamp(2.2rem, 11.5vw, 3.2rem); }
-  .tl-hint { top: calc(clamp(18px, 5vh, 48px) + 98px); left: 14px; right: auto; font-size: 0.66rem; letter-spacing: 0.14em; }
+  .tl-hint { top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tl-panel, .tl-clip-in, .tl-hint-arrow, .tl-dot { animation: none; }
@@ -1477,13 +1466,14 @@ body.modal-open .top-feather {
   .section { padding: 70px 0; }
   /* too narrow for one line on phones → allow the contact heading to wrap */
   .contact h2 { white-space: normal; }
-  /* 4 tabs wrap into a lopsided pill on phones → lay them out as an even 2×2
-     grid that fills the row, each tab centered in its cell */
+  /* the 3 tabs share one full-width row, each as wide as its name needs */
   .filters {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 6px; width: 100%; border-radius: 18px;
+    display: grid; grid-template-columns: repeat(3, auto);
+    gap: 4px; width: 100%; border-radius: 18px;
   }
-  .filter { text-align: center; padding: 11px 10px; }
+  .filter { text-align: center; padding: 8px 4px; min-height: 42px; font-size: 0.8rem; }
+  /* role line always fits on one line */
+  .hero-name { font-size: min(0.9rem, 3.55vw); }
   .grid { grid-template-columns: 1fr; }
   /* keep the gallery at 2 columns on phones so it doesn't become an endlessly
      tall single-file stack; squares just get smaller */
@@ -1563,6 +1553,7 @@ body.modal-open .top-feather {
   }
   /* gallery captions are hover-revealed on desktop → can't be reached by touch */
   .gallery-caption { opacity: 1; transform: none; }
+  .filter { min-height: 42px; } /* comfortable for a thumb */
 }
 
 
@@ -1571,7 +1562,53 @@ body.modal-open .top-feather {
   .section { padding: 56px 0; }
   .plate { padding: 18px 18px; }
   .plate.wide { padding: 22px 16px; }
-  .filter { padding: 8px 13px; font-size: 0.8rem; }
+}
+/* tablets: hero buttons side by side */
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-cta { flex-direction: row; }
+  .hero-cta .btn { width: auto; }
+}
+/* short phones: tighten the hero text so it clears the menu bar */
+@media (max-width: 640px) and (max-height: 620px) {
+  .hero-inner { padding-bottom: 28px; }
+  .hero h1 { margin-bottom: 14px; }
+  .hero .tagline { font-size: 0.92rem; margin-bottom: 18px; }
+  .hero-name { margin-bottom: 10px; }
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { padding-block: 10px; }
+}
+
+/* ---------- PHONES HELD SIDEWAYS (very little height) ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .intro { --tl-panel-h: 128px; }
+  .tl-hint { top: 10px; }
+  .tl-frame-label, .tl-frame-tc { display: none; }
+  .tl-slot-wrap { padding: 36px 20px 10px; }
+  .tl-slot { width: calc((100dvh - var(--tl-panel-h) - 60px) * 16 / 9); }
+  .tl-panel { margin-bottom: 12px; }
+  .tl-panel-head { padding-block: 4px; }
+  /* no room for the audio track */
+  .tl-heads, .tl-tracks { grid-template-rows: 20px 1fr 1fr; }
+  .tl-audio, .tl-heads span:last-child { display: none; }
+  .editbay-tc { display: none; }
+
+  .hero-inner { padding: calc(var(--nav-h) + 8px) 0 24px; }
+  .hero-copy .badge { display: none; }
+  .hero-name { margin: 0 0 8px; }
+  .hero h1 { font-size: 2.6rem; margin-bottom: 12px; }
+  .hero .tagline { font-size: 0.92rem; margin-bottom: 16px; }
+  .hero-cta { flex-flow: row nowrap; gap: 8px; }
+  .hero-cta .btn { width: auto; padding: 10px 16px; font-size: 0.86rem; white-space: nowrap; }
+
+  .slider-sticky { padding-top: calc(var(--nav-h) + 12px); }
+  .slider-head { height: 0; align-items: flex-start; justify-content: flex-end; }
+  .slider-head > :not(.slider-count) { display: none; }
+  .slider-stage { min-height: 0; margin-bottom: 12px; }
+  .slide, .slide.is-vertical { width: auto; height: 100%; }
+  .slider-foot { flex-direction: row; align-items: center; padding-bottom: 16px; }
+  .slider-infos { flex: 1; }
+  .slider-title { font-size: 1.4rem; margin-bottom: 0; }
+  .slider-desc { display: none; } /* shown in the popup */
 }
 
 @media (prefers-reduced-motion: reduce) {

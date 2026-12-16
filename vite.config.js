@@ -1,12 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import seo from './scripts/seo-plugin.mjs'
 
 // https://vite.dev/config/
 // - `npm run dev`   -> base "/"  (clean http://localhost:5173/)
 // - `npm run build` -> base "/Loh-Jinn-Yip-Portfolio/" (for GitHub Pages project site)
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/Loh-Jinn-Yip-Portfolio/' : '/',
-  plugins: [react()],
+  plugins: [react(), seo()],
   build: {
     // Split the heavy, rarely-changing vendors into their own chunks. Vite emits
     // <link rel="modulepreload"> for these, so they still load EAGERLY (in
