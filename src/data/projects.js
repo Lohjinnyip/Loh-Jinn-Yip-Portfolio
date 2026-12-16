@@ -137,7 +137,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20104%20Get%20New%20Customers.mp4",
     videoSrc: "",
-    description: "Social ad: following up free-trial visitors with a presale membership offer over WhatsApp.",
+    description: "Social ad: winning back free-trial visitors with a membership offer over WhatsApp.",
   },
   {
     id: "ca-qstudio-119",
@@ -151,7 +151,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20119%20Spot%20Members%20Who%20Stopped%20Coming.mp4",
     videoSrc: "",
-    description: "Social ad: QStudio flags members who paid but stopped coming, then books them back in with a trainer.",
+    description: "Social ad: spotting members who paid but stopped coming, then booking them back in.",
   },
   {
     id: "ca-qstudio-095",
@@ -165,7 +165,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20095%20Boost%20Slow%20Days%20With%20Comeback%20Offer.mp4",
     videoSrc: "",
-    description: "Social ad: filling a quiet 2pm slot by sending inactive members a bring-a-friend comeback offer.",
+    description: "Social ad: filling a quiet 2pm slot with a bring-a-friend comeback offer.",
   },
   // --- Crave Asia, ranked best → worst (after the fixed first three above) ---
   {
@@ -209,7 +209,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/qstudio_tracksales.mp4",
     videoSrc: "",
-    description: "Sales tracking feature demo.",
+    description: "Presenter-led demo of tracking sales from every channel in QStudio.",
   },
   {
     id: "ca-qstudio-trackmember",
@@ -223,7 +223,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/qstudio_track_member.mp4",
     videoSrc: "",
-    description: "Member tracking feature demo.",
+    description: "Presenter-led demo of finding member details and order history in QStudio.",
   },
   {
     id: "ca-toomuchlogin",
@@ -282,7 +282,7 @@ export const PROJECTS = [
     // 1280x720 (16:9) landscape
     videoFile: "/videos/QStudio%20Member%20Experience%20Cinematic.mp4",
     videoSrc: "",
-    description: "A member's day with QStudio, from booking to check-in.",
+    description: "A gym member's day with QStudio, from booking to check-in.",
   },
   {
     id: "ca-membership-cinematic",
@@ -296,7 +296,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Membership%20App%20Cinematic.mp4",
     videoSrc: "",
-    description: "Cinematic spot for the QStudio membership app.",
+    description: "Cinematic spot for booking a pilates class in the QStudio app.",
   },
   {
     id: "ca-turnstile",
@@ -310,7 +310,7 @@ export const PROJECTS = [
     // 1280x720 (16:9) landscape
     videoFile: "/videos/QSTUDIO%20Turnstile%20Access%20Cinematic.mp4",
     videoSrc: "",
-    description: "Cinematic spot for QStudio turnstile access.",
+    description: "Cinematic spot for QStudio's gym turnstile access.",
   },
   {
     id: "ca-automation",
@@ -324,7 +324,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Business%20Automation%20Cinematic.mp4",
     videoSrc: "",
-    description: "Cinematic spot on running a business on autopilot with QStudio.",
+    description: "Cinematic spot on a studio that keeps running with QStudio while the owner relaxes.",
   },
   {
     id: "ca-qsentry",
@@ -338,7 +338,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/Qsentry%20Intro.mp4",
     videoSrc: "",
-    description: "Brand intro animation.",
+    description: "Explainer on how QSentry AI spots tailgating at the turnstile and alerts the owner.",
   },
   {
     id: "ca-qsentry-explain",
@@ -352,7 +352,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QSentry%20Explaination.mp4",
     videoSrc: "",
-    description: "How QSentry secures every entry.",
+    description: "Vertical cinematic of QSentry AI watching over a gym's turnstile entry.",
   },
   {
     id: "ca-booking",
@@ -366,7 +366,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Booking%20Cinematic.mp4",
     videoSrc: "",
-    description: "Cinematic spot for QStudio's smart booking calendar.",
+    description: "Cinematic spot for QStudio's smart booking calendar, across sports, dance and salons.",
   },
   {
     id: "ca-qios",
@@ -380,7 +380,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/QIOS.mp4",
     videoSrc: "",
-    description: "QIOS product piece.",
+    description: "Product film for QPOS, an all-in-one restaurant system from ordering to kitchen display.",
   },
   {
     id: "ca-qstudio-intro",
@@ -394,7 +394,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/studio%20short%20intro.mp4",
     videoSrc: "",
-    description: "Short brand intro for Studio by Qbot.",
+    description: "Quick intro to QStudio for gyms, wellness centres and spas.",
   },
   {
     id: "ca-themepark-intro",
@@ -408,7 +408,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/Themepark%20Qstudio%20Short%20Intro.mp4",
     videoSrc: "",
-    description: "Short intro of QStudio for theme parks.",
+    description: "QStudio for theme parks: POS, kiosks, turnstiles and reports in one system.",
   },
   {
     id: "ca-studio-app",
@@ -422,7 +422,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/Studio%20Membership%20App%20Gym%20BG.mp4",
     videoSrc: "",
-    description: "Gym / membership app promo.",
+    description: "Promo for the Studio membership app: book classes, check in and collect rewards.",
   },
   {
     id: "ca-studio-kiosk",
@@ -436,7 +436,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Studio%20by%20Qbot%20Self-Service%20Kiosk%20and%20Webstore.mp4",
     videoSrc: "",
-    description: "Self-service kiosk & webstore demo.",
+    description: "Gym members buy products and register themselves at a self-service kiosk.",
   },
   {
     id: "ca-rm99",
@@ -450,7 +450,7 @@ export const PROJECTS = [
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20RM99%20Problems.mp4",
     videoSrc: "",
-    description: "Social skit: front-desk payment problems solved with QStudio.",
+    description: "Social skit: failed payments and wrong bookings at the gym, fixed with QStudio.",
   },
   {
     id: "ca-qbot",
@@ -464,7 +464,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260430-QbotGames-v2.mp4",
     videoSrc: "",
-    description: "Qbot Games promo edit.",
+    description: "Promo for QPOS games: customers order, then spin to win instant rewards.",
   },
   {
     id: "ca-studio-nric",
@@ -478,7 +478,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Studio%20NRIC%20register.mp4",
     videoSrc: "",
-    description: "NRIC registration flow demo.",
+    description: "Demo of self check-in with an NRIC reader and a digital waiver, with no paper forms.",
   },
   {
     id: "ca-ai-dashboard",
@@ -492,7 +492,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Ai%20Dashboard%20Calculate%20commissions.mp4",
     videoSrc: "",
-    description: "AI dashboard that calculates commissions.",
+    description: "How Studio works out staff commissions automatically, without spreadsheets.",
   },
   {
     id: "ca-studio-backoffice",
@@ -506,7 +506,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Studio%20by%20Qbot%20Backoffice%20and%20AI%20Insights.mp4",
     videoSrc: "",
-    description: "Backoffice dashboard & AI insights.",
+    description: "Demo of the Studio dashboard, with automatic tracking and AI insights.",
   },
   {
     id: "ca-qstudio-entry",
@@ -520,7 +520,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Qstudio%20Entry%20Record%20System.mp4",
     videoSrc: "",
-    description: "Entry / attendance record system demo.",
+    description: "How QStudio records every theme park entry, from ticket kiosk to turnstile.",
   },
   {
     id: "ca-qstudio-pos",
@@ -534,7 +534,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Qstudio%20Pos%20System.mp4",
     videoSrc: "",
-    description: "Point-of-sale system demo.",
+    description: "Demo of QStudio POS at a theme park, tracking sales across every outlet.",
   },
   {
     id: "ca-qstudio-membership",
@@ -548,7 +548,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Qstudio%20Membership%20App.mp4",
     videoSrc: "",
-    description: "Membership app walkthrough.",
+    description: "Walkthrough of buying a membership and booking classes in the QStudio app.",
   },
   {
     id: "ca-qr",
@@ -562,7 +562,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Qr-v2.mp4",
     videoSrc: "",
-    description: "QR code feature highlight.",
+    description: "Demo of QR ordering: scan, order and pay from the table.",
   },
   {
     id: "ca-dualscreen",
@@ -576,7 +576,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260504-DualScreenPos-v1.mp4",
     videoSrc: "",
-    description: "Dual-screen point-of-sale product piece.",
+    description: "Promo for a dual-screen POS that lets customers order and pay by themselves.",
   },
   {
     id: "ca-promo-flash",
@@ -590,7 +590,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260511-VIDEO%20PROMOTION%20FLASH-v1.mp4",
     videoSrc: "",
-    description: "Fast-cut promotional flash spot.",
+    description: "Fast-cut price promo for the full QPOS range.",
   },
   {
     id: "ca-selfservice",
@@ -604,7 +604,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260421-4SelfServices-v1-1.25xSpeed.mp4",
     videoSrc: "",
-    description: "Self-service kiosk product walkthrough.",
+    description: "Presenter-led tour of self-service kiosks for different businesses and budgets.",
   },
   {
     id: "ca-studio-intro",
@@ -618,16 +618,16 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Studio%20Intro.mp4",
     videoSrc: "",
-    description: "Studio brand intro — edited and graded.",
+    description: "Full walkthrough of the Studio platform, from registration to staff schedules.",
   },
   // --- Shipped Beyond — product videos (all 1080x1920 / 9:16 → vertical: true).
   //     Grouped by the product shown; where two clips feature the same product
-  //     they're numbered (e.g. "Blender 1" / "Blender 2"). thumbnail:"" so each
+  //     each title says what that clip shows. thumbnail:"" so each
   //     card shows the clip's own first frame. -----------------------------------
   {
     id: "sb-blender-1",
     featured: true,
-    title: "Blender 1",
+    title: "Portable Blender: Blueberry",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -637,11 +637,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/blender%209.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a portable blender, making a blueberry smoothie.",
   },
   {
     id: "sb-blender-2",
-    title: "Blender 2",
+    title: "Portable Blender: Mixed Berry",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -651,12 +651,12 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/blender%208.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a portable blender, with strawberries and blueberries.",
   },
   {
     id: "sb-headlight-1",
     featured: true,
-    title: "Headlight 1",
+    title: "LED Headlight: Beam Test",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -666,11 +666,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/headlight%206.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for an LED headlight, with a beam test in the dark.",
   },
   {
     id: "sb-headlight-2",
-    title: "Headlight 2",
+    title: "LED Headlight: Close-Up",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -680,12 +680,12 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/headlight%2010.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for an LED headlight, showing the strap and light modes.",
   },
   {
     id: "sb-makeup-1",
     featured: true,
-    title: "Makeup 1",
+    title: "Rotating Toothbrush Organizer",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -695,11 +695,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/makeup%2074.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a 360° rotating toothbrush organizer.",
   },
   {
     id: "sb-makeup-2",
-    title: "Makeup 2",
+    title: "Rotating Makeup Organizer",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -709,12 +709,12 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/1210-29.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a 360° rotating makeup brush organizer.",
   },
   {
     id: "sb-motion-1",
     featured: true,
-    title: "Motion Light 1",
+    title: "Motion Sensor Light: Unboxing",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -724,11 +724,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Motion%20light%208.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for motion sensor strip lights, from unboxing to charging.",
   },
   {
     id: "sb-motion-2",
-    title: "Motion Light 2",
+    title: "Motion Sensor Light: Warm & White",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -738,12 +738,12 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Motion%20light%201.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for motion sensor strip lights in warm and white light.",
   },
   {
     id: "sb-prayer-1",
     featured: true,
-    title: "Prayer Bowl 1",
+    title: "Heart Prayer Bowl: Engraving",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -753,11 +753,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/prayer-bowl-4.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a heart-shaped wooden prayer bowl, with a close look at the engraving.",
   },
   {
     id: "sb-prayer-2",
-    title: "Prayer Bowl 2",
+    title: "Heart Prayer Bowl: Blessing Cards",
     company: "company-b",
     category: "Product",
     year: "2026",
@@ -767,12 +767,12 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/Prayer%20bowl%2014.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a heart-shaped prayer bowl, with handwritten blessing cards.",
   },
   {
     id: "sb-toolbox-1",
     featured: true,
-    title: "Toolbox 1",
+    title: "46-Piece Tool Box: What's Inside",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -782,11 +782,11 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/toolbox.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a 46-piece tool box set, piece by piece.",
   },
   {
     id: "sb-toolbox-2",
-    title: "Toolbox 2",
+    title: "46-Piece Tool Box: Chair Fix",
     company: "company-b",
     category: "Product",
     year: "2025",
@@ -796,7 +796,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/toolbox%206.mp4",
     videoSrc: "",
-    description: "",
+    description: "Product video for a 46-piece tool box set, used to fix an office chair.",
   },
   // --- Adora Clinic — social skits first, then device explainers last (all
   //     1080x1920 / 9:16 → vertical: true). thumbnail:"" → card shows first frame.
@@ -812,7 +812,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-ways-to-avoid-boss.mp4",
     videoSrc: "",
-    description: "",
+    description: "Comedy skit: clinic staff who always sense when the boss is coming.",
   },
   {
     id: "ac-free-time",
@@ -826,7 +826,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-drs-free-time.mp4",
     videoSrc: "",
-    description: "",
+    description: "Comedy skit: even an aesthetic doctor needs her own skin maintenance.",
   },
   {
     id: "ac-peeking",
@@ -840,7 +840,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-getting-caught-peeking.mp4",
     videoSrc: "",
-    description: "",
+    description: "Comedy skit: staff caught peeking at a customer's phone during treatment.",
   },
   {
     id: "ac-endymed",
@@ -853,7 +853,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-endymed-pro-boss.mp4",
     videoSrc: "",
-    description: "",
+    description: "Treatment video of the Endymed Pro, from first pass to cooling mask.",
   },
   {
     id: "ac-botox",
@@ -867,7 +867,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-dr-leong-botox.mp4",
     videoSrc: "",
-    description: "",
+    description: "Treatment video of Dr. Leong getting botox at Adora Clinic.",
   },
   {
     id: "ac-daily-life-2",
@@ -880,7 +880,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-dr-leong-daily-life-2.mp4",
     videoSrc: "",
-    description: "",
+    description: "A workday with Dr. Leong, from the morning drive to leaving the clinic.",
   },
   {
     id: "ac-picoway",
@@ -894,7 +894,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-picoway-explanation.mp4",
     videoSrc: "",
-    description: "",
+    description: "Explainer on the PicoWay laser treatment and its aftercare.",
   },
   {
     id: "ac-sylfirm",
@@ -907,7 +907,7 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-sylfirm-explanation.mp4",
     videoSrc: "",
-    description: "",
+    description: "Explainer on the Sylfirm microneedling treatment, from numbing cream to cooling mask.",
   },
   {
     id: "ac-ultraformer",
@@ -921,6 +921,6 @@ export const PROJECTS = [
     vertical: true,
     videoFile: "/videos/adora-ultraformer-mpt-explanation.mp4",
     videoSrc: "",
-    description: "",
+    description: "Explainer on Ultraformer MPT, an ultrasound skin-tightening treatment.",
   },
 ];
