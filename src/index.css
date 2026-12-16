@@ -1045,7 +1045,7 @@ body.modal-open .editbay-tc { opacity: 0; }
   will-change: transform, opacity;
   transition: box-shadow 0.4s ease;
 }
-.slide.is-vertical { aspect-ratio: 9 / 16; width: auto; height: min(50vh, 560px); }
+.slide.is-vertical { aspect-ratio: 9 / 16; width: auto; height: min(50vh, 560px); max-height: 100%; } /* never taller than the stage, so it stays off the text */
 .slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide.is-active { box-shadow: 0 30px 90px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 70px -12px rgba(56, 189, 248, 0.55); }
 .slide-play {
@@ -1062,14 +1062,20 @@ body.modal-open .editbay-tc { opacity: 0; }
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
   padding-bottom: clamp(26px, 5vh, 48px);
 }
-.slider-info { max-width: 760px; animation: infoIn 0.5s ease both; }
+/* every card's text shares one grid cell, so the block is always as tall as the
+   longest one and the cards above stay put while scrolling */
+.slider-infos { display: grid; flex: 1; min-width: 0; }
+.slider-info { grid-area: 1 / 1; align-self: start; min-width: 0; animation: infoIn 0.5s ease both; }
+.slider-info.is-sizer, .slider-info.is-sizer .word { visibility: hidden; pointer-events: none; animation: none; }
+.slider-foot .btn { flex-shrink: 0; }
 @keyframes infoIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .slider-meta { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 6px; }
-.slider-desc { color: #c9d5e4; font-size: 0.98rem; line-height: 1.6; }
+.slider-desc { max-width: 760px; color: #c9d5e4; font-size: 0.98rem; line-height: 1.6; }
 @media (max-width: 760px) {
   .slide { width: 80vw; }
   .slide.is-vertical { height: min(42vh, 460px); width: auto; }
   .slider-foot { flex-direction: column; align-items: stretch; }
+  .slider-infos { flex: none; }
   .slider-foot .btn { justify-content: center; }
   .slider-desc { font-size: 0.9rem; }
 }
@@ -1358,16 +1364,19 @@ body.modal-open .top-feather {
   position: relative;
   display: flex; flex-direction: column;
   /* leave ~80px of gutter each side for the arrows to sit beside the frame */
-  width: min(960px, calc(100vw - 160px));
-  /* fit inside the space the backdrop leaves below the navbar; dvh tracks the
+  /* the last term narrows the frame on short screens so the 16:9 video still
+     leaves ~200px below it for the full description */
+  width: min(960px, calc(100vw - 160px), max(640px, calc((100dvh - 248px) * 16 / 9)));
+  /* the navbar is hidden while open, so use the full height; dvh tracks the
      mobile URL bar so the modal never overflows on phones */
-  max-height: calc(100dvh - var(--nav-h) - 40px);
+  max-height: calc(100dvh - 48px);
   background: var(--bg-1);
   border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,0.6);
 }
-/* video keeps its size; only the caption below it scrolls */
-.modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; flex: 0 0 auto; }
+/* when space is short the video gives way first, so the text below is readable
+   without scrolling (it only scrolls once the video is at its minimum) */
+.modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; flex: 0 1000 auto; min-height: 180px; }
 /* Absolutely-fill the ratio box so a portrait clip's intrinsic size can't push
    the container taller and defeat the 16:9 aspect-ratio — it just pillarboxes. */
 .modal-video iframe, .modal-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -1379,21 +1388,17 @@ body.modal-open .top-feather {
    above (object-fit: contain) pillarboxes the vertical video with black bars on
    the sides, and the details below get the full modal width to stay readable. */
 .modal-novideo { width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--text-muted); text-align: center; padding: 20px; background: linear-gradient(140deg, var(--bg-2), var(--bg-0)); }
-/* scrolls on its own when the description is long; the video above stays put */
-.modal-body { padding: 14px 22px 16px; overflow-y: auto; }
+.modal-body { padding: 14px 22px 18px; overflow-y: auto; flex: 0 1 auto; min-height: 0; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .modal-body::-webkit-scrollbar { width: 8px; }
 .modal-body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 8px; }
 
-/* ---- browse hint (fades out after first navigation / a few seconds) ---- */
+/* ---- browse hint, beside the title; gone after the first navigation ---- */
 .modal-hint {
-  flex: 0 0 auto; /* pinned below the scrolling caption, never scrolls away */
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 9px 16px 11px;
-  border-top: 1px solid var(--line);
+  flex: 0 0 auto; display: flex; align-items: center; gap: 6px;
   font-size: 0.72rem; color: var(--text-muted);
-  opacity: 1; transition: opacity 0.4s ease;
 }
-.modal-hint.hiding { opacity: 0; }
+@media (max-width: 760px), (hover: none) { .modal-hint { display: none; } } /* no arrow keys on touch */
 .modal-hint kbd {
   font-family: "Space Grotesk", sans-serif; font-size: 0.72rem; line-height: 1;
   min-width: 20px; height: 20px; padding: 0 5px;
@@ -1408,19 +1413,8 @@ body.modal-open .top-feather {
 .modal-body .meta { color: var(--amber); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 4px 0 9px; }
 .modal-body p { color: var(--text-muted); line-height: 1.5; margin: 0; font-size: 0.85rem; }
 
-/* ---- project detail rows (client / year / type / role / tools) ---- */
-.modal-details {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px;
-  margin: 0 0 10px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-}
-.modal-details div { display: flex; flex-direction: column; gap: 1px; }
-.modal-details dt {
-  font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-muted); font-weight: 600;
-}
-.modal-details dd { margin: 0; color: var(--text); font-size: 0.82rem; }
-@media (max-width: 560px) { .modal-details { grid-template-columns: 1fr; } }
-.modal-case { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 0; }
+/* ---- the brief / what I did, side by side when there is room ---- */
+.modal-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 28px; margin: 12px 0 0; }
 .modal-case dt {
   font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--text-muted); font-weight: 600; margin-bottom: 2px;
@@ -1509,7 +1503,8 @@ body.modal-open .top-feather {
   .lightbox-nav.next { right: 8px; }
   /* no room beside the frame on phones → overlay arrows just inside its edges */
   .modal { width: min(960px, calc(100vw - 24px)); }
-  .modal-nav { width: 42px; height: 42px; }
+  /* centred on the video (not the whole popup) so they never cover the text */
+  .modal-nav { width: 42px; height: 42px; top: min(calc((100vw - 50px) * 9 / 32), 28dvh); }
   .modal-nav svg { width: 20px; height: 20px; }
   .modal-nav.prev { right: auto; left: 8px; margin-right: 0; }
   .modal-nav.next { left: auto; right: 8px; margin-left: 0; }

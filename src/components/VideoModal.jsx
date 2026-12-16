@@ -98,7 +98,7 @@ export default function VideoModal({
   const busy = useRef(false); // ignore new clicks while a transition is running
   // Browse hint: stays fully visible on the first video, then is removed the
   // moment you navigate — at the swap point (opacity 0), so there's no snap.
-  // "show" → visible, "hiding" → fading out, "gone" → unmounted
+  // "show" → visible, "gone" → unmounted
   const [hint, setHint] = useState("show");
 
   // Body lock + hide top bar (mount/unmount only).
@@ -271,21 +271,21 @@ export default function VideoModal({
         </div>
 
         <div className="modal-body">
-          <h3>{project.title}</h3>
-          <div className="meta">
-            {companyName} · {project.category} · {project.year}
+          <div className="modal-head">
+            <div>
+              <h3>{project.title}</h3>
+              <div className="meta">
+                {companyName} · {project.category} · {project.year}
+              </div>
+            </div>
+            {(hasPrev || hasNext) && hint !== "gone" && (
+              <div className="modal-hint">
+                <kbd>←</kbd>
+                <kbd>→</kbd>
+                <span>to browse</span>
+              </div>
+            )}
           </div>
-          <dl className="modal-details">
-            {companyName && (
-              <div><dt>Client</dt><dd>{companyName}</dd></div>
-            )}
-            <div><dt>Year</dt><dd>{project.year}</dd></div>
-            <div><dt>Type of work</dt><dd>{project.category}</dd></div>
-            <div><dt>My role</dt><dd>{project.role || "Video Editor"}</dd></div>
-            {project.tools?.length > 0 && (
-              <div><dt>Tools</dt><dd>{project.tools.join(", ")}</dd></div>
-            )}
-          </dl>
           {project.description && <p>{project.description}</p>}
           {(project.brief || project.process || project.result) && (
             <dl className="modal-case">
@@ -295,14 +295,6 @@ export default function VideoModal({
             </dl>
           )}
         </div>
-
-        {(hasPrev || hasNext) && hint !== "gone" && (
-          <div className={`modal-hint${hint === "hiding" ? " hiding" : ""}`}>
-            <kbd>←</kbd>
-            <kbd>→</kbd>
-            <span>Use the arrow keys or the buttons to browse</span>
-          </div>
-        )}
       </div>
       </div>
     </div>,

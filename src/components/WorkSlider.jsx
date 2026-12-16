@@ -13,9 +13,9 @@ const SLIDE_IDS = [
   "ca-qiby", // concept film
   "ca-qsentry-ai-smart", // motion-graphics explainer
   "ca-productviu", // product showcase
+  "ca-accessneo", // cinematic visitor journey
   // 9:16 vertical at the back
   "ca-qbot-qsentry-qstudio", // vertical social ad
-  "ca-toomuchlogin", // vertical skit
   "ca-hideout", // vertical promo teaser
 ];
 
@@ -134,16 +134,25 @@ export default function WorkSlider() {
 
   // autoplay the centre card only; pause the rest (and everything while a
   // popup is open or the section is off screen)
+  const shownRef = useRef(-1); // card currently on show, -1 when off screen
   useEffect(() => {
+    // arriving at a card (not closing its popup) restarts it at its chosen shot
+    const shown = inView ? active : -1;
+    const arrived = shown !== shownRef.current;
+    shownRef.current = shown;
     videoRefs.current.forEach((v, i) => {
       if (!v) return;
       if (i === active && inView && openIndex < 0) {
+        const start = slides[i].previewStart;
+        if (arrived && start && v.readyState > 0 && Math.abs(v.currentTime - start) > 0.1) {
+          v.currentTime = start;
+        }
         v.play().catch(() => {});
       } else {
         v.pause();
       }
     });
-  }, [active, inView, openIndex, armed]);
+  }, [active, inView, openIndex, armed, slides]);
 
   // click a side card → scroll the page until that card is centred
   const goTo = (i) => {
@@ -212,6 +221,22 @@ export default function WorkSlider() {
         </div>
 
         <div className="slider-foot container">
+          <div className="slider-infos">
+          {/* invisible copies of every card's text: they reserve the tallest
+              height so the stage never moves when the text changes */}
+          {slides.map((p) => (
+            <div className="slider-info is-sizer" aria-hidden="true" key={`size-${p.id}`}>
+              <p className="slider-meta">
+                {companyById[p.company]?.name} · {p.category} · {p.year}
+              </p>
+              <p className="slider-title">
+                {p.title.split(" ").map((w, i) => (
+                  <span className="word" key={i}>{w}</span>
+                ))}
+              </p>
+              <p className="slider-desc">{p.description}</p>
+            </div>
+          ))}
           <div className="slider-info" key={cur?.id}>
             <p className="slider-meta">
               {curCompany?.name} · {cur?.category} · {cur?.year}
@@ -225,6 +250,7 @@ export default function WorkSlider() {
               ))}
             </h3>
             <p className="slider-desc">{cur?.description}</p>
+          </div>
           </div>
           <button type="button" className="btn btn-primary" onClick={() => setOpenIndex(active)}>
             Watch with sound

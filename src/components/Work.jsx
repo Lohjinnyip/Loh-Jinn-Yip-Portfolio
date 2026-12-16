@@ -16,7 +16,8 @@ const FEATURED_COUNT = 6;
 const ARCHIVE_ORDER = [
   // Crave Asia: cinematic / animated hero pieces
   "p1", "ca-aig", "ca-4d-cinematic", "ca-qsentry-cinematic", "ca-qiby",
-  "ca-qsentry-ai-smart", "ca-productviu", "ca-member-experience", "ca-turnstile",
+  "ca-qsentry-ai-smart", "ca-productviu", "ca-accessneo", "ca-member-experience",
+  "ca-turnstile",
   // strong social ads + cinematic spots
   "ca-qbot-qsentry-qstudio", "ca-hideout", "ca-toomuchlogin",
   "ca-membership-cinematic", "ca-automation", "ca-booking", "ca-qsentry",

@@ -198,7 +198,7 @@ export const PROJECTS = [
   },
   {
     id: "ca-productviu",
-    title: "CRAVE ProductViu + Website",
+    title: "CRAVE ProductViu",
     company: "company-a",
     category: "Product",
     year: "2026",
@@ -240,7 +240,6 @@ export const PROJECTS = [
   },
   {
     id: "ca-toomuchlogin",
-    featured: true,
     brief: "Short-form social skit for QPOS: get business owners to recognise the pain of juggling many systems, then show one login that does it all.",
     process: "Edited the vertical skit: comic punch-in zooms and speed-line effects, a black-and-white frustration beat, bold captions, and dashboard screen recordings layered over the presenter.",
     result: "", // add a verified outcome (views, reach, client use) if you have one
@@ -270,10 +269,28 @@ export const PROJECTS = [
     tools: ["Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/qsentry-cinematic-cover.webp",
     // 1920x1080 (16:9) landscape
-    previewStart: 14.2, // seconds; silent previews skip the opening
+    previewStart: 18.7, // seconds; opens on the floor, then flies up to the QSentry camera
     videoFile: "/videos/QSentry%20Cinematic%20%283%29.mp4",
     videoSrc: "",
     description: "Cinematic brand film for QSentry AI access control.",
+  },
+  {
+    id: "ca-accessneo",
+    featured: true,
+    brief: "Product film for QSentry with AccessNeo: show a visitor's whole journey, from invitation to exit, with no logbook.",
+    process: "Cut as one continuous visit: invite, phone registration, plate detection at the barrier, then Face ID at the turnstile. Short on-screen titles name each step.",
+    result: "", // add a verified outcome (views, reach, client use) if you have one
+    title: "AccessNeo",
+    company: "company-a",
+    category: "Cinematic",
+    year: "2026",
+    role: "Editor · Colorist",
+    tools: ["Premiere Pro", "After Effects"],
+    thumbnail: "",
+    // 1920x1080 (16:9) landscape
+    videoFile: "/videos/AccessNeo-Cinematic.mp4",
+    videoSrc: "",
+    description: "A visitor's journey with AccessNeo: invited, recognised at the gate, in by Face ID.",
   },
   {
     id: "ca-member-experience",
