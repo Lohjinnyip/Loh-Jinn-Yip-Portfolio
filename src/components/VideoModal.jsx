@@ -287,13 +287,6 @@ export default function VideoModal({
             )}
           </div>
           {project.description && <p>{project.description}</p>}
-          {(project.brief || project.process || project.result) && (
-            <dl className="modal-case">
-              {project.brief && <div><dt>The brief</dt><dd>{project.brief}</dd></div>}
-              {project.process && <div><dt>What I did</dt><dd>{project.process}</dd></div>}
-              {project.result && <div><dt>Result</dt><dd>{project.result}</dd></div>}
-            </dl>
-          )}
         </div>
       </div>
       </div>

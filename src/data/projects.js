@@ -20,14 +20,10 @@
 //       videoSrc    : a YouTube URL or a Vimeo URL (used as a FALLBACK).
 //       videoFile   : (optional, RECOMMENDED) a self-hosted file, e.g.
 //                     "/videos/myclip.mp4". Put the .mp4 in /public/videos/.
-//       description : (optional) short blurb shown in the player popup.
+//       description : (optional) one simple line about the video, shown in the popup.
 //       vertical    : (optional) set `true` for portrait / 9:16 clips.
 //       featured    : (optional) `true` → shown in the first few cards of its
 //                     tab; everything else sits behind "Show all".
-//       brief       : (optional, case study) what the client needed / the problem.
-//       process     : (optional, case study) what YOU personally did and how.
-//       result      : (optional, case study) the outcome. Only verified numbers.
-//                     Leave any of these "" and that line is hidden.
 //
 // ============================================================================
 
@@ -41,9 +37,6 @@ export const PROJECTS = [
   {
     id: "p1",
     featured: true,
-    brief: "Pitch film for a Crave 4D projection-mapping experience on the Melaka River, made for tourism partners and stakeholders.",
-    process: "Edited, graded and scored the film. Paced it from the river's heritage story into the projection visuals, with Malay title cards for the key figures and a closing partner reveal.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "Melaka River of Time",
     company: "company-a",
     category: "Trailer",
@@ -55,15 +48,12 @@ export const PROJECTS = [
     previewStart: 38.3, // seconds; silent previews skip the opening
     videoFile: "/videos/Melaka_RiverofTime_Video%20(1).mp4",
     videoSrc: "",
-    description: "Cultural promo capturing Melaka's historic river — edited, graded and scored.",
+    description: "Pitch film for a Crave 4D projection-mapping experience on the Melaka River.",
   },
   // --- Crave Asia imports (rename titles/categories to the real ones anytime) ---
   {
     id: "ca-qiby",
     featured: true,
-    brief: "Concept film introducing QIBY, a handheld visitor companion for museums, zoos and aquariums, plus the collectible range sold after the visit.",
-    process: "Animated and edited the film, with English, Malay and Chinese subtitles showing how QIBY tells each exhibit's story.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "QIBY Intro",
     company: "company-a",
     category: "Intro",
@@ -75,7 +65,7 @@ export const PROJECTS = [
     previewStart: 5.6, // seconds; silent previews skip the opening
     videoFile: "/videos/QIBY%20Intro.mp4",
     videoSrc: "",
-    description: "Brand intro animation.",
+    description: "Concept film for QIBY, a handheld guide for visitors to museums, zoos and aquariums.",
   },
   {
     id: "ca-aig",
@@ -89,7 +79,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/AIG%20Trailer.mp4",
     videoSrc: "",
-    description: "Trailer for AI Genius Alpreneur, Malaysia's first AI entrepreneurship adventure for kids: sketch an invention, open a shop and make the first sale.",
+    description: "Trailer for AI Genius Alpreneur, an AI entrepreneurship adventure for kids.",
   },
   // --- Crave Asia, latest (Dec 2026) ---
   {
@@ -104,7 +94,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Qbot%20and%20QSentry%20and%20QStudio.mp4",
     videoSrc: "",
-    description: "Social ad for the full Qbot gym suite: in-app booking and renewals, early alerts for members who stop coming, QSentry gate watching and POS self-service.",
+    description: "Social ad for the Qbot gym suite: bookings, renewals, gate watching and POS.",
   },
   {
     id: "ca-hideout",
@@ -118,7 +108,7 @@ export const PROJECTS = [
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/HideOut-Video1-draft-v1.mp4",
     videoSrc: "",
-    description: "Opening teaser for HideOut by HighFive: private themed rooms for karaoke, PS5 and food, with early-bird pricing ahead of the 12.12 launch.",
+    description: "Opening teaser for HideOut by HighFive: private themed rooms for karaoke, PS5 and food.",
   },
   // --- Crave Asia, latest (Nov 2026) ---
   {
@@ -133,7 +123,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/QSentry%20AI%20Smart.mp4",
     videoSrc: "",
-    description: "Explainer for QSentry AI: turning existing CCTV into alerts for safety, hygiene, access and queues, then assigning follow-ups.",
+    description: "Explainer for QSentry AI: turning existing CCTV into smart alerts.",
   },
   {
     id: "ca-qstudio-104",
@@ -181,9 +171,6 @@ export const PROJECTS = [
   {
     id: "ca-4d-cinematic",
     featured: true,
-    brief: "Show what Crave 4D's immersive projection looks like in real venues: private dining, exhibition halls and event spaces.",
-    process: "Cut a wordless 36-second sequence that opens on a dark room and builds to full projection, then closes on the Crave 4D logo. Edited and added motion.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "Crave 4D Cinematic",
     company: "company-a",
     category: "Cinematic",
@@ -194,7 +181,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/Crave%204D%20Cinematic.mp4",
     videoSrc: "",
-    description: "Cinematic 4D showcase for Crave.",
+    description: "Cinematic showcase of Crave 4D's immersive projection in real venues.",
   },
   {
     id: "ca-productviu",
@@ -208,7 +195,7 @@ export const PROJECTS = [
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/CRAVE%20ProductViu%20and%20Website.mp4",
     videoSrc: "",
-    description: "ProductViu and website product showcase.",
+    description: "Product showcase for CRAVE ProductViu and its website.",
   },
   {
     id: "ca-qstudio-tracksales",
@@ -240,9 +227,6 @@ export const PROJECTS = [
   },
   {
     id: "ca-toomuchlogin",
-    brief: "Short-form social skit for QPOS: get business owners to recognise the pain of juggling many systems, then show one login that does it all.",
-    process: "Edited the vertical skit: comic punch-in zooms and speed-line effects, a black-and-white frustration beat, bold captions, and dashboard screen recordings layered over the presenter.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "Too Much Login",
     company: "company-a",
     category: "Social",
@@ -258,9 +242,6 @@ export const PROJECTS = [
   {
     id: "ca-qsentry-cinematic",
     featured: true,
-    brief: "Premium brand film for a smart access setup: kiosks, turnstiles, face check-in and tailgating alerts in a high-end gym.",
-    process: "Edited and graded to a dark, warm luxury look. Built the cut around a member's arrival-to-entry journey, with the tailgating alert as the turning point.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "QSentry Cinematic",
     company: "company-a",
     category: "Cinematic",
@@ -272,14 +253,11 @@ export const PROJECTS = [
     previewStart: 18.7, // seconds; opens on the floor, then flies up to the QSentry camera
     videoFile: "/videos/QSentry%20Cinematic%20%283%29.mp4",
     videoSrc: "",
-    description: "Cinematic brand film for QSentry AI access control.",
+    description: "Cinematic brand film for QSentry AI access control in a high-end gym.",
   },
   {
     id: "ca-accessneo",
     featured: true,
-    brief: "Product film for QSentry with AccessNeo: show a visitor's whole journey, from invitation to exit, with no logbook.",
-    process: "Cut as one continuous visit: invite, phone registration, plate detection at the barrier, then Face ID at the turnstile. Short on-screen titles name each step.",
-    result: "", // add a verified outcome (views, reach, client use) if you have one
     title: "AccessNeo",
     company: "company-a",
     category: "Cinematic",
