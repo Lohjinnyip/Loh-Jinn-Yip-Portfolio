@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { COMPANIES, PROJECTS } from "../data/projects";
+import { COMPANIES, PROJECTS, isAI } from "../data/projects";
 import VideoModal from "./VideoModal";
 import { asset, posterFor } from "../utils/asset";
 
@@ -227,6 +227,7 @@ export default function WorkSlider() {
             <div className="slider-info is-sizer" aria-hidden="true" key={`size-${p.id}`}>
               <p className="slider-meta">
                 {companyById[p.company]?.name} · {p.category} · {p.year}
+                {isAI(p) && <span className="ai-tag">AI-generated</span>}
               </p>
               <p className="slider-title">
                 {p.title.split(" ").map((w, i) => (
@@ -239,6 +240,7 @@ export default function WorkSlider() {
           <div className="slider-info" key={cur?.id}>
             <p className="slider-meta">
               {curCompany?.name} · {cur?.category} · {cur?.year}
+              {isAI(cur) && <span className="ai-tag">AI-generated</span>}
             </p>
             {/* kinetic title: each word rises in; `key` restarts it per slide */}
             <h3 className="slider-title">

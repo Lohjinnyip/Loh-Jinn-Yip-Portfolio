@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import CardPreview from "./CardPreview";
 import { asset, posterFor } from "../utils/asset";
+import { isAI } from "../data/projects";
 
 const PLACEHOLDER_GRADIENTS = {
   "company-a": "linear-gradient(140deg, #0e2a3a, #113b52 55%, #0a1a2e)",
@@ -85,6 +86,10 @@ export default function VideoCard({
           <path d="M8 5v14l11-7z" />
         </svg>
       </span>
+
+      {isAI(project) && (
+        <span className="ai-tag card-ai" title="AI-generated">AI</span>
+      )}
 
       <div className="card-overlay">
         <span className="card-badge">{companyName}</span>

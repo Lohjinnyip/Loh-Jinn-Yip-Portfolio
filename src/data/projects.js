@@ -27,8 +27,21 @@
 //
 // ============================================================================
 
+// Any project whose `tools` include one of these gets an "AI" badge on its card
+// and in the video popup.
+export const AI_TOOLS = ["Google Flow", "Higgsfield", "Claude", "Codex"];
+export const isAI = (p) => Boolean(p?.tools?.some((t) => AI_TOOLS.includes(t)));
+
+//  `note` (optional) is shown under the tabs in "All Work" when that company
+//  is selected.
 export const COMPANIES = [
-  { id: "company-a", name: "Crave Asia", accent: "#38bdf8", period: "2026 – now" }, // teal
+  {
+    id: "company-a",
+    name: "Crave Asia",
+    accent: "#38bdf8", // teal
+    period: "2026 – now",
+    note: "Every Crave Asia video is AI-generated with Google Flow and Higgsfield, using Claude and Codex, then edited in Premiere Pro and After Effects.",
+  },
   { id: "company-b", name: "Shipped Beyond", accent: "#ffb35c", period: "2025 – 26" }, // amber
   { id: "company-c", name: "Adora Clinic", accent: "#5eead4", period: "2024" }, // mint
 ];
@@ -40,9 +53,9 @@ export const PROJECTS = [
     title: "Melaka River of Time",
     company: "company-a",
     category: "Trailer",
-    year: "2025",
+    year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/melaka-cover.webp",
     // Self-hosted 1920x1080 (16:9) file — plays directly, no YouTube.
     previewStart: 38.3, // seconds; silent previews skip the opening
@@ -59,7 +72,7 @@ export const PROJECTS = [
     category: "Intro",
     year: "2026",
     role: "Motion Designer",
-    tools: ["After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "After Effects"],
     thumbnail: "/thumbnails/qiby-cover.webp",
     // 1920x1080 (16:9) landscape
     previewStart: 5.6, // seconds; silent previews skip the opening
@@ -74,7 +87,7 @@ export const PROJECTS = [
     category: "Trailer",
     year: "2026",
     role: "Motion Designer",
-    tools: ["After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/AIG%20Trailer.mp4",
@@ -89,7 +102,7 @@ export const PROJECTS = [
     category: "Social Ad",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Qbot%20and%20QSentry%20and%20QStudio.mp4",
@@ -103,7 +116,7 @@ export const PROJECTS = [
     category: "Promo",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/HideOut-Video1-draft-v1.mp4",
@@ -118,7 +131,7 @@ export const PROJECTS = [
     category: "Explainer",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/QSentry%20AI%20Smart.mp4",
@@ -132,7 +145,7 @@ export const PROJECTS = [
     category: "Social Ad",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20104%20Get%20New%20Customers.mp4",
@@ -146,7 +159,7 @@ export const PROJECTS = [
     category: "Social Ad",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20119%20Spot%20Members%20Who%20Stopped%20Coming.mp4",
@@ -160,7 +173,7 @@ export const PROJECTS = [
     category: "Social Ad",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QStudio%20095%20Boost%20Slow%20Days%20With%20Comeback%20Offer.mp4",
@@ -176,7 +189,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/crave-4d-cover.webp",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/Crave%204D%20Cinematic.mp4",
@@ -190,7 +203,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/productviu-cover.webp",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/CRAVE%20ProductViu%20and%20Website.mp4",
@@ -204,7 +217,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/qstudio_tracksales.mp4",
@@ -218,7 +231,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/qstudio_track_member.mp4",
@@ -232,7 +245,7 @@ export const PROJECTS = [
     category: "Social",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260407-TooMuchLogin-v1.mp4",
@@ -247,7 +260,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "/thumbnails/qsentry-cinematic-cover.webp",
     // 1920x1080 (16:9) landscape
     previewStart: 18.7, // seconds; opens on the floor, then flies up to the QSentry camera
@@ -263,7 +276,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/AccessNeo-Cinematic.mp4",
@@ -277,7 +290,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     // 1280x720 (16:9) landscape
     videoFile: "/videos/QStudio%20Member%20Experience%20Cinematic.mp4",
@@ -291,7 +304,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Membership%20App%20Cinematic.mp4",
@@ -305,7 +318,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     // 1280x720 (16:9) landscape
     videoFile: "/videos/QSTUDIO%20Turnstile%20Access%20Cinematic.mp4",
@@ -319,7 +332,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Business%20Automation%20Cinematic.mp4",
@@ -333,7 +346,7 @@ export const PROJECTS = [
     category: "Intro",
     year: "2026",
     role: "Motion Designer",
-    tools: ["After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/Qsentry%20Intro.mp4",
@@ -347,7 +360,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/QSentry%20Explaination.mp4",
@@ -361,7 +374,7 @@ export const PROJECTS = [
     category: "Cinematic",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20Booking%20Cinematic.mp4",
@@ -375,7 +388,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     // 1920x1080 (16:9) landscape
     videoFile: "/videos/QIOS.mp4",
@@ -389,7 +402,7 @@ export const PROJECTS = [
     category: "Brand Film",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/studio%20short%20intro.mp4",
@@ -403,7 +416,7 @@ export const PROJECTS = [
     category: "Brand Film",
     year: "2026",
     role: "Editor · Motion Designer",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/Themepark%20Qstudio%20Short%20Intro.mp4",
@@ -417,7 +430,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/Studio%20Membership%20App%20Gym%20BG.mp4",
@@ -431,7 +444,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Studio%20by%20Qbot%20Self-Service%20Kiosk%20and%20Webstore.mp4",
@@ -445,7 +458,7 @@ export const PROJECTS = [
     category: "Social",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 720x1280 (9:16)
     videoFile: "/videos/QStudio%20RM99%20Problems.mp4",
@@ -459,7 +472,7 @@ export const PROJECTS = [
     category: "Promo",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260430-QbotGames-v2.mp4",
@@ -473,7 +486,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Studio%20NRIC%20register.mp4",
@@ -487,7 +500,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Ai%20Dashboard%20Calculate%20commissions.mp4",
@@ -501,7 +514,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Studio%20by%20Qbot%20Backoffice%20and%20AI%20Insights.mp4",
@@ -515,7 +528,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Qstudio%20Entry%20Record%20System.mp4",
@@ -529,7 +542,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Qstudio%20Pos%20System.mp4",
@@ -543,7 +556,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true,
     videoFile: "/videos/Qstudio%20Membership%20App.mp4",
@@ -557,7 +570,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Qr-v2.mp4",
@@ -571,7 +584,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260504-DualScreenPos-v1.mp4",
@@ -585,7 +598,7 @@ export const PROJECTS = [
     category: "Promo",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260511-VIDEO%20PROMOTION%20FLASH-v1.mp4",
@@ -599,7 +612,7 @@ export const PROJECTS = [
     category: "Product",
     year: "2026",
     role: "Video Editor",
-    tools: ["Premiere Pro"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/20260421-4SelfServices-v1-1.25xSpeed.mp4",
@@ -613,7 +626,7 @@ export const PROJECTS = [
     category: "Brand Film",
     year: "2026",
     role: "Editor · Colorist",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Google Flow", "Higgsfield", "Claude", "Codex", "Premiere Pro", "After Effects"],
     thumbnail: "",
     vertical: true, // 1080x1920 (9:16)
     videoFile: "/videos/Studio%20Intro.mp4",

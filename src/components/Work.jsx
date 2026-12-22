@@ -167,6 +167,13 @@ export default function Work() {
           </div>
         </div>
 
+        {companyById[display]?.note && (
+          <p className="work-note" key={display}>
+            <span className="ai-tag">AI</span>
+            {companyById[display].note}
+          </p>
+        )}
+
         <div className={gridClass}>
           {/* Featured showreel — first card, Crave Asia tab only. Opens the modal. */}
           {hasShowreel && (

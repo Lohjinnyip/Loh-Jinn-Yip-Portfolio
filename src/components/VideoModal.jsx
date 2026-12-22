@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { youTubeId, loadYouTubeApi } from "../utils/youtube";
 import { asset, posterFor } from "../utils/asset";
+import { isAI } from "../data/projects";
 
 // Turn a Vimeo URL into an embeddable URL. Returns null otherwise.
 function vimeoEmbed(url) {
@@ -276,6 +277,7 @@ export default function VideoModal({
               <h3>{project.title}</h3>
               <div className="meta">
                 {companyName} · {project.category} · {project.year}
+                {isAI(project) && <span className="ai-tag">AI-generated</span>}
               </div>
             </div>
             {(hasPrev || hasNext) && hint !== "gone" && (
@@ -287,6 +289,20 @@ export default function VideoModal({
             )}
           </div>
           {project.description && <p>{project.description}</p>}
+          {(project.role || project.tools?.length > 0) && (
+            <dl className="modal-credits">
+              <div>
+                <dt>Role</dt>
+                <dd>{project.role || "Video Editor"}</dd>
+              </div>
+              {project.tools?.length > 0 && (
+                <div>
+                  <dt>Tools</dt>
+                  <dd>{project.tools.join(", ")}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </div>
       </div>
       </div>
