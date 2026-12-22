@@ -8,14 +8,7 @@
 
     <!-- Critical inline styles: paint a dark background on the VERY FIRST frame,
          before the JS bundle / external CSS load, so there is no white flash. -->
-    <style>
-      /* html is the dark backstop (kills the white flash). body MUST stay
-         transparent — the Three.js scene sits at z-index:-2 and an opaque body
-         background would paint over and hide it. */
-      html { background: #05060f; color-scheme: dark; }
-      body { margin: 0; background: transparent; }
-      #root { min-height: 100vh; }
-    </style>
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#05060f}body{background:0 0;margin:0}#root{min-height:100vh}</style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,9 +41,9 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Loh Jinn Yip, Video Editor, over a still from Melaka River of Time" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/Loh-Jinn-Yip-Portfolio/assets/index-bgDeGOiP.js"></script>
-    <link rel="modulepreload" crossorigin href="/Loh-Jinn-Yip-Portfolio/assets/react-Dd42zMTZ.js">
-    <link rel="stylesheet" crossorigin href="/Loh-Jinn-Yip-Portfolio/assets/index-DGMEdaoW.css">
+    <script type="module" crossorigin src="/Loh-Jinn-Yip-Portfolio/assets/index-CDc5AKMS.js"></script>
+    <link rel="modulepreload" crossorigin href="/Loh-Jinn-Yip-Portfolio/assets/react-GUK5Pg-Y.js">
+    <link rel="stylesheet" crossorigin href="/Loh-Jinn-Yip-Portfolio/assets/index-BGyHLd99.css">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/#website","url":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/","name":"Loh Jinn Yip Portfolio","inLanguage":"en"},{"@type":"ProfilePage","@id":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/#page","url":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/","name":"Loh Jinn Yip, Video Editor in Kuala Lumpur","isPartOf":{"@id":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/#website"},"mainEntity":{"@id":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/#person"}},{"@type":"Person","@id":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/#person","name":"Loh Jinn Yip","alternateName":"Jinn Yip","url":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/","image":"https://lohjinnyip.github.io/Loh-Jinn-Yip-Portfolio/og-cover.jpg","jobTitle":["Video Editor","Content Creator","AI Visual Creator"],"address":{"@type":"PostalAddress","addressLocality":"Kuala Lumpur","addressCountry":"MY"},"worksFor":{"@type":"Organization","name":"Crave Asia"},"alumniOf":{"@type":"CollegeOrUniversity","name":"UCSI University"},"knowsLanguage":["en","ms","zh"],"knowsAbout":["Video editing","Motion graphics","Color grading","Sound editing","Storyboarding","AI video generation","Product videos","Social media content","Photography"]}]}</script>
   </head>
   <body>
@@ -65,7 +58,7 @@
 <h2>Work</h2>
 <h3>Crave Asia</h3>
 <ul>
-<li><strong>Melaka River of Time</strong> (Trailer, 2025): Pitch film for a Crave 4D projection-mapping experience on the Melaka River.</li>
+<li><strong>Melaka River of Time</strong> (Trailer, 2026): Pitch film for a Crave 4D projection-mapping experience on the Melaka River.</li>
 <li><strong>QIBY Intro</strong> (Intro, 2026): Concept film for QIBY, a handheld guide for visitors to museums, zoos and aquariums.</li>
 <li><strong>AIG Trailer</strong> (Trailer, 2026): Trailer for AI Genius Alpreneur, an AI entrepreneurship adventure for kids.</li>
 <li><strong>Qbot + QSentry + QStudio</strong> (Social Ad, 2026): Social ad for the Qbot gym suite: bookings, renewals, gate watching and POS.</li>
@@ -135,6 +128,6 @@
 <li><strong>Ultraformer MPT Explanation</strong> (Explainer, 2024): Explainer on Ultraformer MPT, an ultrasound skin-tightening treatment.</li>
 </ul>
 </div>
-</noscript>
+</noscript>
   </body>
 </html>
