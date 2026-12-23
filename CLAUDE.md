@@ -42,6 +42,7 @@ with it, but the facts below take priority where the two differ.
 
 - Every Shipped Beyond (`company-b`) and Adora Clinic (`company-c`) project has
   `tools: ["CapCut"]` and nothing else. Give new ones the same.
+- Their `role` is always "Editor" (not 3D Artist or Motion Designer).
 - "Portable Blender" in Shipped Beyond's titles is the product (a kitchen
   blender), not the Blender 3D app. Don't add Blender as a tool because of it.
 
