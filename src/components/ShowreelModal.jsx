@@ -7,6 +7,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "../utils/asset";
+import { trackEvent } from "../utils/track";
 
 // Self-hosted showreel: public/videos/Showreel-2026.mp4 (draft 6). Compressed
 // from the raw export with the audio lowered 6.8 dB to about -20 LUFS, so it
@@ -34,6 +35,10 @@ export function ShowreelProvider({ children }) {
 // gesture), so browsers allow unmuted playback.
 function ShowreelModal({ onClose }) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    trackEvent("showreel", "Showreel 2026"); // stats
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";

@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { youTubeId, loadYouTubeApi } from "../utils/youtube";
 import { asset, posterFor } from "../utils/asset";
 import { isAI } from "../data/projects";
+import { trackEvent } from "../utils/track";
 
 // Turn a Vimeo URL into an embeddable URL. Returns null otherwise.
 function vimeoEmbed(url) {
@@ -101,6 +102,13 @@ export default function VideoModal({
   // moment you navigate — at the swap point (opacity 0), so there's no snap.
   // "show" → visible, "gone" → unmounted
   const [hint, setHint] = useState("show");
+
+  // Stats: count every video shown, including ones reached with the arrows.
+  useEffect(() => {
+    if (!project) return;
+    const label = companyName ? `${project.title} (${companyName})` : project.title;
+    trackEvent(`video-${project.id}`, label);
+  }, [project?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Body lock + hide top bar (mount/unmount only).
   useEffect(() => {

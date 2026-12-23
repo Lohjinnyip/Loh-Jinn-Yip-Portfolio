@@ -63,6 +63,16 @@ with it, but the facts below take priority where the two differ.
 - ffmpeg is installed with winget (Gyan.FFmpeg); `scripts/compress-videos.mjs`
   finds it there.
 
+## Visitor stats (GoatCounter)
+
+- `src/utils/track.js` loads GoatCounter on the live site only (never on
+  localhost). `CODE` there is the site code; empty means stats are off.
+- Events: `video-<project id>` (VideoModal, each video shown),
+  `showreel`, `resume-download`. Page views are counted automatically.
+- Most visitors arrive from the resume PDF (made in Canva). Its site link
+  should carry `?ref=resume` (or `?ref=<company>` for a tailored copy), which
+  GoatCounter shows as the visit's source.
+
 ## Working on the site
 
 - `npm run build` then `npm run deploy` (gh-pages) publishes. Building alone

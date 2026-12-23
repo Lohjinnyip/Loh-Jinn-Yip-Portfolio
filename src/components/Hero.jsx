@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useShowreel } from "./ShowreelModal";
 import { asset } from "../utils/asset";
+import { trackEvent } from "../utils/track";
 
 // ============================================================================
 //  HERO with an "editing timeline" intro.
@@ -539,6 +540,7 @@ export default function Hero() {
                 href={asset("/resume/Resume_LohJinnYip.pdf")}
                 className="btn btn-ghost"
                 download="Resume_LohJinnYip.pdf"
+                onClick={() => trackEvent("resume-download", "Resume downloaded")}
               >
                 Download Resume
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
