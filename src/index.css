@@ -1162,12 +1162,15 @@ body.modal-open .editbay-tc { opacity: 0; }
   display: flex; align-items: center; justify-content: center;
   padding: 24px; animation: fade 0.25s ease;
 }
+/* as big as the screen allows: 90px kept clear each side for the arrows (74px)
+   and the close button, and room below for the caption. An image never grows
+   past its own size, so small photos stay sharp. */
 .lightbox {
-  margin: 0; max-width: min(1100px, 92vw); max-height: 88vh;
+  margin: 0; max-width: calc(100vw - 180px); max-height: calc(100dvh - 48px);
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
 .lightbox img {
-  max-width: 100%; max-height: 82vh;
+  max-width: 100%; max-height: calc(100dvh - 100px);
   object-fit: contain;
   border-radius: 12px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -1202,6 +1205,74 @@ body.modal-open .editbay-tc { opacity: 0; }
 .lightbox-nav.next { right: 20px; }
 
 /* ---------- ABOUT: proof band ---------- */
+/* ---- side project mention (SideProject.jsx) ---- */
+.side-project { padding-top: 0; padding-bottom: 0; }
+.side-card { display: block; }
+.side-desc {
+  max-width: 620px; margin: 12px 0 0;
+  color: var(--text-muted); font-size: 0.98rem; line-height: 1.6;
+}
+/* source buttons: look like the proof chips, but pressable */
+.side-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.side-tab {
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  font: inherit; font-size: 0.8rem; color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.02); cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.side-tab:hover { color: #fff; border-color: var(--glass-border); }
+.side-tab.on { color: #fff; border-color: var(--cyan); background: rgba(56, 189, 248, 0.14); }
+.side-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* a screenshot you can click to open in the popup */
+.side-frame {
+  position: relative; display: block; width: 100%; padding: 0; margin: 0;
+  overflow: hidden; cursor: zoom-in;
+  border-radius: 10px; border: 1px solid var(--glass-border); background: #0b0d12;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.side-frame:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.side-frame:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.side-frame img { display: block; width: 100%; height: auto; }
+
+/* the large screenshot for the chosen source (all are 1440x900) */
+.side-main { margin: 16px 0 0; }
+.side-main .side-frame { aspect-ratio: 16 / 10; }
+.side-main img { height: 100%; object-fit: cover; animation: fade 0.3s ease; }
+.side-zoom {
+  position: absolute; right: 12px; bottom: 12px;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 6, 15, 0.7); border: 1px solid var(--glass-border);
+  color: #fff; font-size: 1rem; opacity: 0.8; transition: opacity 0.2s ease;
+}
+.side-frame:hover .side-zoom { opacity: 1; }
+.side-main figcaption,
+.side-shot figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* "How it works": a 1440x900 shot + two tall 452x760 crops, sized to the same height */
+.side-how-title {
+  margin: 28px 0 0; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.side-how {
+  display: grid; grid-template-columns: 1fr 0.372fr 0.372fr;
+  gap: 14px; align-items: start; margin-top: 12px;
+}
+.side-shot { margin: 0; }
+@media (max-width: 700px) {
+  /* phones: the wide shot on its own row, the two tall crops side by side */
+  .side-how { grid-template-columns: 1fr 1fr; }
+  .side-shot:not(.is-tall) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-main img { animation: none; }
+}
+.side-foot {
+  margin: 22px 0 0; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--amber);
+}
+
 .about { padding: 72px 0; }
 .proof {
   border-top: 1px solid var(--line);
@@ -1372,8 +1443,9 @@ body.modal-open .top-feather {
   display: flex; flex-direction: column;
   /* leave ~80px of gutter each side for the arrows to sit beside the frame */
   /* the last term narrows the frame on short screens so the 16:9 video still
-     leaves ~105px below it for the title and description */
-  width: min(960px, calc(100vw - 160px), max(640px, calc((100dvh - 155px) * 16 / 9)));
+     leaves ~105px below it for the title and description (the video gives
+     way first if the text needs more) */
+  width: min(1400px, calc(100vw - 160px), max(640px, calc((100dvh - 155px) * 16 / 9)));
   /* the navbar is hidden while open, so use the full height; dvh tracks the
      mobile URL bar so the modal never overflows on phones */
   max-height: calc(100dvh - 48px);
@@ -1512,6 +1584,9 @@ body.modal-open .top-feather {
   .lightbox-nav { width: 44px; height: 44px; font-size: 1.6rem; }
   .lightbox-nav.prev { left: 8px; }
   .lightbox-nav.next { right: 8px; }
+  /* phones: too narrow to keep the arrows clear, so use the width (as before) */
+  .lightbox { max-width: 100%; }
+  .lightbox img { max-height: calc(100dvh - 160px); } /* clear of the close button */
   /* no room beside the frame on phones → overlay arrows just inside its edges */
   .modal { width: min(960px, calc(100vw - 24px)); }
   /* centred on the video (not the whole popup) so they never cover the text */

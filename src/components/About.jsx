@@ -36,9 +36,7 @@ export default function About() {
           </p>
           <p className="proof-sub">
             3D Animation Design graduate (UCSI University). I also build and
-            prototype websites with AI tools like Claude, including this one
-            and Malaysia Social Pulse, a live dashboard that tracks trending
-            videos, sounds and news in Malaysia.
+            prototype websites with AI tools like Claude, including this one.
           </p>
 
           <dl className="proof-stats">

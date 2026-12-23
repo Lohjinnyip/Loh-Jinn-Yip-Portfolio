@@ -15,13 +15,13 @@ with it, but the facts below take priority where the two differ.
 | Dec 2025 – Jan 2026 | Video Editor, Shipped Beyond (US-market social content) |
 | Mar 2026 – present | Content Creator / Video Editor, Crave Asia |
 
-- **Experience is not continuous.** After Adora he went back to full-time study
+- **Experience is not continuous.** After Adora, Jinn Yip went back to full-time study
   until graduating, so do not count from Sept 2024 to today. Add up the paid
   editing time only: about 4 + 2 + 10 months = 16 months (as of Dec 2026).
   The "Years editing" stat in `src/components/About.jsx` is therefore **1+**.
   Recalculate before changing it: it becomes "2+" only once the summed months
   reach 24.
-- Crave Asia work is dated 2026 or later. He joined in March 2026, so a Crave
+- Crave Asia work is dated 2026 or later. Jinn Yip joined in March 2026, so a Crave
   project dated 2025 is a mistake.
 
 ## Crave Asia work is AI-generated
@@ -35,7 +35,32 @@ with it, but the facts below take priority where the two differ.
   include anything in `AI_TOOLS`. It controls the "AI" badge on cards, the
   "AI-generated" tag in the popup and the slider, and the note under the Crave
   Asia tab (`note` on the company in `COMPANIES`).
-- Shipped Beyond and Adora Clinic work is not AI-generated unless he says so.
+- Shipped Beyond and Adora Clinic work is not AI-generated unless Jinn Yip says
+  so.
+
+## Shipped Beyond and Adora Clinic were edited in CapCut only
+
+- Every Shipped Beyond (`company-b`) and Adora Clinic (`company-c`) project has
+  `tools: ["CapCut"]` and nothing else. Give new ones the same.
+- "Portable Blender" in Shipped Beyond's titles is the product (a kitchen
+  blender), not the Blender 3D app. Don't add Blender as a tool because of it.
+
+## Intro videos (Hero.jsx)
+
+- `public/videos/hero-sequence.mp4` is the scrubbed timeline: 1280×720, 25 fps,
+  six 3 s clips, x264 CRF 27 with a keyframe every 6 frames (`-g 6`) so
+  scrubbing stays instant. Cut from: Crave 4D Cinematic @3.5 s, Melaka River of
+  Time @38.3 s, QSTUDIO Turnstile @0.833 s, AIG Trailer @14.953 s (slowed to
+  70%, 2.1 s of source), QSentry AI Smart @4.0 s, CRAVE ProductViu @4.0 s.
+  Its stills are `seq-N-hd.webp` (960×540, monitor) and `seq-N.webp` (small,
+  timeline thumbs).
+- `hero-loop.mp4` (landscape, 720p) is the final full-screen loop. Tall screens
+  (`max-aspect-ratio: 2/3`) get `hero-loop-portrait.mp4` instead: a 608×1080
+  centre crop of Showreel-2026.mp4 at 2.634–6.6 s, 9.7–17.6 s and 20.45–24.65 s
+  (skips the shots with titles and the kids/family shots). The landscape loop's
+  Melaka shots have no higher-resolution source in the repo.
+- ffmpeg is installed with winget (Gyan.FFmpeg); `scripts/compress-videos.mjs`
+  finds it there.
 
 ## Working on the site
 

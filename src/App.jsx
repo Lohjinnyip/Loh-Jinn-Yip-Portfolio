@@ -7,6 +7,7 @@ import WorkSlider from "./components/WorkSlider";
 import Work from "./components/Work";
 import Marquee from "./components/Marquee";
 import Gallery from "./components/Gallery";
+import SideProject from "./components/SideProject";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import { ShowreelProvider } from "./components/ShowreelModal";
@@ -29,6 +30,7 @@ function App() {
         <Work />
         <Marquee />
         <Gallery />
+        <SideProject />
         <About />
         <Contact />
       </main>

@@ -10,12 +10,15 @@ import { asset } from "../utils/asset";
 //    0.00–0.60  the playhead sweeps the timeline. The program monitor SCRUBS
 //               the real footage under the playhead (one short 16:9 sequence
 //               video, /videos/hero-sequence.mp4, cut from six Crave Asia
-//               films). Until it has downloaded, each clip shows its still.
+//               films). Until it has downloaded, each clip shows its still
+//               (seq-N-hd.webp; the small seq-N.webp is the timeline thumb).
 //               Clips snap onto V1 as the playhead reaches them; title, grade
 //               and graphics layers are laid down on V2 behind it and show
 //               their effect on the monitor.
 //    0.60–0.92  the monitor grows to fill the screen and the timeline drops
-//               away; the last clip is the live showreel loop.
+//               away; the last clip is the live showreel loop. Tall screens
+//               (phones) get hero-loop-portrait.mp4, a 9:16 crop of the 1080p
+//               showreel: the landscape loop, cropped to a phone, was blurry.
 //    0.86–1.00  the hero text + buttons fade in on top.
 //  The timeline can also be dragged — that just scrolls the page.
 //  It plays even when the system asks for reduced motion (on purpose: it is
@@ -37,6 +40,13 @@ const CLIPS = [
   { label: "Showreel 2026", w: 28, dx: -3, row: 0, final: true },
 ];
 const SEG = 3; // seconds per clip inside hero-sequence.mp4
+
+// the full-screen loop: landscape, or a 9:16 cut for tall screens. Chosen once
+// on load (turning a phone sideways keeps the version it started with).
+const TALL = typeof window !== "undefined" && !!window.matchMedia?.("(max-aspect-ratio: 2/3)").matches;
+const LOOP = TALL
+  ? { src: "/videos/hero-loop-portrait.mp4", poster: "/thumbnails/hero-loop-portrait.webp" }
+  : { src: "/videos/hero-loop.mp4", poster: "/thumbnails/hero-loop.webp" };
 
 // V2 layers: adjustment / title / graphics blocks (left + w in % of the
 // timeline). `fx` = what the block does to the monitor while under the
@@ -98,7 +108,8 @@ export default function Hero() {
     let left = 0, seg = 0;
     return CLIPS.map((c) => {
       const poster = c.final ? "/thumbnails/hero-loop.webp" : `/thumbnails/seq-${seg}.webp`;
-      const out = { ...c, left, poster, seg: c.final ? -1 : seg };
+      const still = c.final ? LOOP.poster : `/thumbnails/seq-${seg}-hd.webp`;
+      const out = { ...c, left, poster, still, seg: c.final ? -1 : seg };
       left += c.w;
       if (!c.final) seg += 1;
       return out;
@@ -224,7 +235,7 @@ export default function Hero() {
         lastActive = active;
         clipRefs.current.forEach((el, i) => el?.classList.toggle("is-current", i === active));
         screen.classList.toggle("is-final", !!cur.final);
-        if (!ctl.current.seqReady && !cur.final) seq.poster = asset(cur.poster);
+        if (!ctl.current.seqReady && !cur.final) seq.poster = asset(cur.still);
         if (lowerNameRef.current) lowerNameRef.current.textContent = cur.label;
       }
       // the monitor scrubs the footage under the playhead
@@ -377,7 +388,7 @@ export default function Hero() {
           <video
             ref={seqRef}
             className="tl-seq"
-            poster={asset("/thumbnails/seq-0.webp")}
+            poster={asset("/thumbnails/seq-0-hd.webp")}
             muted
             playsInline
             preload="auto"
@@ -386,8 +397,8 @@ export default function Hero() {
           <video
             ref={videoRef}
             className="hero-bg"
-            src={asset("/videos/hero-loop.mp4")}
-            poster={asset("/thumbnails/hero-loop.webp")}
+            src={asset(LOOP.src)}
+            poster={asset(LOOP.poster)}
             muted
             loop
             playsInline
