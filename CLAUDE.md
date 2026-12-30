@@ -63,6 +63,16 @@ with it, but the facts below take priority where the two differ.
 - ffmpeg is installed with winget (Gyan.FFmpeg); `scripts/compress-videos.mjs`
   finds it there.
 
+## Malaysia Social Pulse (SideProject.jsx)
+
+- Labelled "Personal project" (not "Built with AI · Side project").
+- The live dashboard (social-media-trends.onrender.com) needs a sign-in.
+  Jinn Yip chose to link it anyway, marked "sign-in required".
+- Source tabs: TikTok, Instagram, Facebook, YouTube, Google Trends, News.
+  Screenshots are 1440x900 at 2x, taken through the view-only share link.
+  Keep children, private people's close-ups and inflammatory political
+  content out of them (Facebook is filtered to @worldofbuzz for this reason).
+
 ## Visitor stats (GoatCounter)
 
 - `src/utils/track.js` loads GoatCounter on the live site only (never on

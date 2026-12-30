@@ -3,9 +3,10 @@ import { asset } from "../utils/asset";
 import Lightbox from "./Lightbox";
 
 // A short mention of a web project built with AI, with screenshots as proof.
-// No link on purpose: the live dashboard sits behind a sign-in.
+// The live dashboard sits behind a sign-in, so its link says so (Jinn Yip's choice).
 // Screenshots live in /public/projects/ (taken through the view-only share link,
 // 1440x900 at 2x). Each source button shows the dashboard filtered to that source.
+const LIVE_URL = "https://social-media-trends.onrender.com/#tab=trends";
 const VIEWS = [
   {
     key: "tiktok",
@@ -20,6 +21,13 @@ const VIEWS = [
     src: "/projects/pulse-instagram.webp",
     alt: "Malaysia Social Pulse: trending Instagram Reels in Malaysia, newest first",
     caption: "Instagram: trending Reels, newest first",
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    src: "/projects/pulse-facebook.webp",
+    alt: "Malaysia Social Pulse: trending Facebook posts in Malaysia from the news page WORLD OF BUZZ",
+    caption: "Facebook: trending posts, here from the Malaysian news page WORLD OF BUZZ",
   },
   {
     key: "youtube",
@@ -67,7 +75,7 @@ const FEATURES = [
   },
 ];
 
-// everything the popup can step through: the six sources, then the two features
+// everything the popup can step through: the sources, then the features
 const ALL = [...VIEWS, ...FEATURES];
 
 export default function SideProject() {
@@ -85,13 +93,19 @@ export default function SideProject() {
     <section id="side-project" className="section side-project">
       <div className="container">
         <div className="plate wide reveal side-card">
-          <p className="eyebrow">Built with AI · Side project</p>
+          <p className="eyebrow">Personal project</p>
           <h2 className="section-title">Malaysia Social Pulse</h2>
           <p className="side-desc">
             A live dashboard that tracks what's trending in Malaysia: videos,
             sounds and news, ranked by how fast they're gaining views. Click any
             video to see which of its hashtags are trending, and how each one's
             rank has moved this week.
+          </p>
+          <p className="side-live">
+            <a href={LIVE_URL} target="_blank" rel="noopener noreferrer">
+              Live dashboard <span aria-hidden="true">↗</span>
+            </a>
+            <span className="side-live-note">sign-in required</span>
           </p>
 
           <div className="side-tabs" role="group" aria-label="Show the dashboard for one source">
